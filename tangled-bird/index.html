@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拧巴鸟 · 想回家，也想飞</title>
+<meta name="description" content="有爱的家庭养出恋家的鸟，无爱的家庭养出自由的鸟。点一点恋家、自由和拧巴，看看这只小鸟会飞去哪儿。">
+<meta name="theme-color" content="#fffefa">
+<style>
+  *{box-sizing:border-box}
+  :root{color:#161614;background:#fffefa;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+  body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+    background:radial-gradient(circle,#bcb9ac91 .95px,transparent 1.25px) center/30px 30px}
+  button{color:inherit;font:inherit;cursor:pointer;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+  button:focus-visible{outline:2px dashed #785a38;outline-offset:5px;border-radius:5px}
+  main{width:min(86vw,141svh,1650px);display:flex;align-items:center;position:relative}
+  h1{font-size:min(4.85vw,7.95svh,93px);font-weight:800;line-height:1.34;letter-spacing:.025em;
+     -webkit-text-stroke:.014em currentColor;margin:0;flex:none;position:relative;z-index:1}
+  .line{display:block;white-space:nowrap}
+  .word{position:relative;letter-spacing:inherit;isolation:isolate;line-height:inherit;transition:transform .2s}
+  .word svg{position:absolute;left:-2%;width:103%;height:44%;bottom:.085em;z-index:-1;overflow:visible;
+    transform:rotate(-2deg);transition:transform .25s;transform-origin:left bottom}
+  .word[aria-pressed=true] svg,.word:hover svg,.word:focus-visible svg{transform:rotate(-2deg) scaleY(1.45)}
+  .word:active{transform:scale(.96)}
+  .art{position:absolute;right:-2.2%;width:50%;aspect-ratio:620/650;user-select:none}
+  .art>svg{display:block;width:100%;height:100%;overflow:visible}
+  .art:focus-visible{outline-offset:1px;border-radius:50%}
+  .ink{stroke:#24231e;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.2;fill:none}
+  .fine{stroke-width:2.1}
+  #share{position:absolute;top:max(22px,env(safe-area-inset-top));right:3.2vw;display:grid;place-items:center;
+    width:44px;height:44px;z-index:3;border-radius:50%;transition:background .2s}
+  #share:hover,#share:focus-visible{background:#ffeb9e}
+  #share svg{width:26px;height:26px}
+  #toast{font-size:14px;background:#25251f;color:white;position:absolute;right:calc(3.2vw + 52px);top:max(26px,env(safe-area-inset-top));padding:9px 15px;
+    border-radius:30px;opacity:0;transform:translateY(-5px);transition:.25s;pointer-events:none;z-index:4}
+  #toast.show{opacity:1;transform:none}
+  #route{stroke-dasharray:7 11;animation:trail 12s linear infinite}
+  @keyframes trail{to{stroke-dashoffset:-180}}
+  #littleCloud{animation:wind 8s ease-in-out infinite alternate}
+  @keyframes wind{to{transform:translate(17px,1px)}}
+  @media(max-aspect-ratio: 1/1){
+    main{width:min(84vw,calc((100svh - 78px) * .549));flex-direction:column;align-items:flex-start;margin:50px auto 26px}
+    h1{font-size:min(10vw,calc((100svh - 78px) * .065));line-height:1.32}
+    .art{position:relative;width:107%;right:4%;aspect-ratio:620/390;margin-top:3.5%}
+    body{background-size:22px 22px}
+    #share{top:max(8px,env(safe-area-inset-top));right:4vw}
+    #toast{top:max(12px,env(safe-area-inset-top))}
+    #share svg{width:23px;height:23px}
+  }
+  @media(max-aspect-ratio: 1/2){.art{aspect-ratio:620/520;margin-top:6%}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="share" type="button" aria-label="分享这只拧巴鸟" title="分享这只拧巴鸟">
+  <svg class="ink" viewBox="0 0 28 28" style="stroke-width:2.1"><path d="M4 21Q4 11 15.6 9L15.5 3Q21.2 7.4 25 13L15.5 22L15.6 16Q9 15 4 22Z"/></svg>
+</button>
+<div id="toast" role="status"></div>
+<main>
+  <h1>
+    <span class="line">有爱的家庭养出</span>
+    <span class="line"><button class="word" data-mode="home" aria-pressed="false">恋家<svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffb6a9" d="M2 7L48 5L116 3L115 7L120 10L117 16L120 24L12 26L4 29L5 25L0 24L3 21L0 18Z"/></svg></button>的鸟</span>
+    <span class="line">无爱的家庭养出</span>
+    <span class="line"><button class="word" data-mode="free" aria-pressed="false">自由<svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path fill="#cfc2ef" d="M0 6L21 8L115 4L119 9L116 16L120 20L116 26L80 25L4 28L1 24L4 22L0 19L2 10Z"/></svg></button>的鸟</span>
+    <span class="line">时好时坏的家庭会</span>
+    <span class="line">同时养出恋家和想</span>
+    <span class="line">逃离的<button class="word" data-mode="torn" aria-pressed="true">拧巴<svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffe483" d="M3 7L60 6L117 5L118 11L115 13L120 17L118 20L119 26L87 24L2 28L4 25L0 20L3 15L0 12Z"/></svg></button>鸟</span>
+  </h1>
+  <button class="art" aria-label="点小鸟，切换恋家、自由和拧巴" title="点点小鸟">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 650" id="picture" aria-hidden="true">
+  <defs>
+    <filter id="pen" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".1" numOctaves="3" seed="45" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="leaf" class="ink" stroke-width="2.6">
+      <path fill="#a5c6a2" d="M0 0Q-15-33-54-34Q-38 5 0 0Z"/>
+      <path d="M1 1L-32-22" class="fine"/>
+    </g>
+    <g id="sprig" class="ink">
+      <path d="M0 0Q-8-54-37-90"/>
+      <use href="#leaf" transform="translate(-28 -75)rotate(32) scale(.65)"/>
+      <use href="#leaf" transform="translate(-11 -47)rotate(95)scale(-.77 .77) rotate(140)"/>
+      <use href="#leaf" transform="translate(-8 -33)rotate(-12)scale(.86)"/>
+    </g>
+    <g id="cloud" class="ink">
+      <path d="M2 38Q0 21 23 22C25-8 65-10 71 17Q91 7 96 27Q112 22 117 37Q60 40 2 38Z" fill="#fffefa"/>
+      <path d="M-8 39L127 37M22 48L53 47" class="fine"/>
+    </g>
+    <g id="glint" class="ink" style="stroke-width:2.4">
+      <path d="M0-13Q1-2 9 0Q1 1 0 14Q-1 2-9 0Q-1-1 0-13Z" fill="#ffe182"/>
+    </g>
+    <g id="heart" class="ink" style="stroke-width:2.5">
+      <path d="M0 13C-44-12-9-33 0-12C8-33 44-12 0 13Z" fill="#ff9382"/>
+    </g>
+    <g id="wing">
+      <path d="M-4-12C14-46 52-69 71-63Q85-56 58-32Q89-49 93-34Q95-23 68-12Q96-18 93-3Q90 14 50 20Q14 29 0 12Z" fill="#252522" stroke="#191918" stroke-width="3.5"/>
+      <path d="M22-11L48-36M33-3L60-18M43 5L65 0" fill="none" stroke="#62615c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g id="sky" filter="url(#pen)">
+    <g transform="translate(468 103) rotate(8)">
+      <path fill="#ffdf7f" d="M-53-1C-55-73 57-72 55-1C57 67-55 72-53-1Z"/>
+      <path class="ink" style="stroke-width:4;stroke:#e9ad49" d="M0-69L-2-86M37-58L44-70M60-35L75-43M69 1L84 0M59 36L72 45M34 58L41 71M0 68L0 84M-38 59L-46 71M-61 33L-74 40M-70 0L-87 2M-60-34L-72-41M-36-59L-44-73"/>
+    </g>
+    <use href="#cloud" transform="translate(444 123)scale(1.06)"/>
+    <g id="littleCloud"><use href="#cloud" transform="translate(35 112)scale(.72)"/></g>
+    <path class="ink" d="M129 52q14-3 21 10q3-14 17-17M173 77q10-2 15 6q3-10 13-11M75 279q12-5 21 6q1-13 15-17"/>
+    <use href="#glint" x="184" y="201"/>
+    <use href="#glint" x="517" y="250"/>
+  </g>
+  <g id="ground" filter="url(#pen)" class="ink">
+    <path d="M31 565Q197 560 297 565T591 565M94 579L142 578M291 580Q318 582 356 578M494 579L521 579"/>
+    <path d="M73 563C44 562 44 527 63 525Q66 498 91 513Q106 477 129 504L150 563Z" fill="#a5c6a2"/>
+    <path d="M61 541l3 5m7-14 4 6m8-14 1 5"/>
+    <use href="#sprig" transform="translate(89 562)rotate(-5)scale(.72)"/>
+    <use href="#sprig" transform="translate(278 564)rotate(32)scale(-.75 .75)"/>
+    <path fill="#fff9e8" d="M107 564L108 483L183 427L248 481L248 564Z"/>
+    <path fill="#f3b29a" d="M206 464L207 417L229 416L228 475Z"/>
+    <path fill="#ffdfb5" d="M203 409L233 408L233 418L203 418Z"/>
+    <path fill="#ee846e" d="M92 479L182 408L266 476L256 491L181 433L103 493Z"/>
+    <path d="M123 466L177 424M202 434L240 464" stroke="#ffb59a" stroke-width="4"/>
+    <path d="M126 563L126 517C127 490 165 490 165 517L165 563Z" fill="#ed9978"/>
+    <circle cx="155" cy="535" r="2" fill="#251f18"/>
+    <path d="M189 501L224 501L225 535L188 536ZM189 518H224M206 501V536" fill="#ffdf83"/>
+    <circle cx="181" cy="466" r="11" fill="#ffdf83"/>
+    <path d="M170 466L192 466M181 456L181 477M101 564l-8-13m7 13 6-9m74 8-4-7m6 6 4-5"/>
+    <path fill="#c5d79e" d="M226 562C218 545 241 539 249 547C257 523 289 530 289 546C312 543 311 563 300 563Z"/>
+    <path d="M332 564l-6-13m8 13 5-11m32-12 2 7m6-9 1 6m99 19-6-13m7 13 4-10m51 10q3-16 12-21m-13 20q-2-14-11-16"/>
+    <path d="M396 563Q375 505 394 488M425 563L429 527" class="fine"/>
+    <use href="#leaf" transform="translate(389 530) rotate(22) scale(.61)"/>
+    <use href="#leaf" transform="translate(392 548)scale(-.51 .51)"/>
+    <use href="#leaf" transform="translate(426 554)scale(-.58 .58)"/>
+    <path fill="#ffdf83" d="M395 489C374 499 373 473 387 478C374 463 397 456 397 470C406 456 420 474 406 479C421 490 403 504 395 489Z"/>
+    <circle cx="395" cy="480" r="5" fill="#342c29"/>
+    <circle cx="429" cy="522" r="8" fill="#ef9984"/>
+  </g>
+  <g id="air">
+    <path id="route" class="ink" stroke-width="2" style="stroke-width:2.6" d="M228 389C281 355 331 481 454 432C558 391 494 322 458 361C428 391 526 410 529 348Q530 289 446 282"/>
+    <use id="love" href="#heart" transform="translate(214 361) rotate(-15) scale(.85)"/>
+    <use href="#glint" x="117" y="357"/>
+    <use href="#glint" transform="translate(551 470)scale(.72)"/>
+  </g>
+  <!-- 小鸟由独立的翅膀、羽毛、脚和眼睛组成。 -->
+  <g id="flight" transform="translate(308 257)">
+    <g id="mood">
+      <path id="knot" class="ink" style="stroke-width:3.7" d="M-64-133C-96-167 84-136 15-134C-113-129-5-188-18-149C-39-83-65-194 6-144C43-118-14-119 3-158C21-198 68-118 26-135Q26-160 58-147"/>
+      <g id="joy" visibility="hidden"><use href="#heart" transform="translate(-25 -134)rotate(-12)"/><use href="#heart" transform="translate(22 -149)scale(.53)rotate(15)"/></g>
+      <path id="wind" visibility="hidden" class="ink" d="M77-109q25 0 45-9M89-89l55-8M107-70l24-4"/>
+    </g>
+    <g id="bird">
+      <g class="ink" style="stroke-width:5.2" id="legs">
+        <path d="M-32 55Q-35 82-53 98L-67 89M-53 98l-17 1M-53 98l-9 9M25 62Q24 86 18 102L2 98M19 101L4 108M19 101L14 113"/>
+      </g>
+      <path fill="#20211f" d="M61 18Q146 23 121 44Q114 50 98 47Q133 66 111 75Q96 83 57 53Z"/>
+      <g transform="translate(-64 5)scale(-.88 .88)"><use id="leftWing" href="#wing"/></g>
+      <path fill="#20211f" stroke="#1d1d1b" stroke-width="4" d="M-92-7C-91-69-56-91-14-85Q-56-114-38-112Q-19-111-6-92Q-19-126-1-117Q9-110 9-92Q26-117 34-105Q34-99 19-84C68-78 85-36 90 0C104 71 44 90-16 80Q-100 71-92-7Z"/>
+      <path fill="#fff9e9" d="M-84 23C-60-11 18 1 36 74C-13 90-73 69-84 23Z"/>
+      <g class="ink" style="stroke:#b9ae9d;stroke-width:2.5"><path d="M-52 34l5 6 5-6M-16 43l4 5 6-6M-34 54l6 5 4-5"/></g>
+      <g id="eyes">
+        <ellipse cx="-65" cy="-29" rx="20" ry="23" fill="#fffefa"/>
+        <ellipse cx="-14" cy="-30" rx="23" ry="25" fill="#fffefa"/>
+        <g id="pupils" fill="#161614"><circle cx="-69" cy="-27" r="6.7"/><circle cx="-20" cy="-28" r="7.4"/></g>
+      </g>
+      <path d="M-81-56l23-5M-25-63L-2-55" stroke="#fffefa" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path class="ink" fill="#ffc95c" style="fill:#ffc95c" d="M-60-11L-86 0L-54 10L-39-1Z M-84 0L-43-1"/>
+      <ellipse cx="8" cy="4" rx="14" ry="7.8" fill="#f59683" transform="rotate(-7)"/>
+      <g transform="translate(65 6)"><use id="rightWing" href="#wing"/></g>
+    </g>
+  </g>
+  </svg>
+  </button>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const portrait=matchMedia('(max-aspect-ratio: 1/1)');
+const tallScreen=matchMedia('(max-aspect-ratio: 1/2)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const words=[...document.querySelectorAll('.word')];
+const put=(selector,x,y,r=0,s=1)=>$(selector).setAttribute('transform','translate('+x+' '+y+') rotate('+r+') scale('+s+')');
+let narrow,tall,offset,mode='torn',start=0,from,locationNow,loop;
+const {sin,cos,PI}=Math;
+function layout(){
+  narrow=portrait.matches;
+  tall=tallScreen.matches;
+  offset=tall?100:narrow?226:0;
+  $('#picture').setAttribute('viewBox',tall?'0 0 620 520':narrow?'0 0 620 390':'0 0 620 650');
+  put('#ground',0,-offset);
+  put('#sky',tall?25:narrow?65:0,narrow?-2:0,0,tall?.98:narrow?.89:1);
+  put('#air',0,-offset);
+  if(narrow) $('#littleCloud').style.visibility='hidden';
+  else $('#littleCloud').style.visibility='visible';
+  from=null;
+  animate(performance.now());
+}
+function choose(next){
+  from=locationNow;
+  mode=next;start=performance.now();
+  for(const button of words)button.setAttribute('aria-pressed',button.dataset.mode===mode);
+  for(const [id,state] of [['knot','torn'],['wind','free'],['joy','home']]){
+    $('#'+id).setAttribute('visibility',state===mode?'visible':'hidden');
+  }
+  $('#love').style.visibility=mode==='home'?'hidden':'visible';
+  animate(start);
+}
+for(const button of words)button.onclick=()=>choose(button.dataset.mode);
+$('.art').onclick=()=>choose(({torn:'home',home:'free',free:'torn'})[mode]);
+function animate(now){
+  cancelAnimationFrame(loop);
+  const still=reduced.matches;
+  const t=still?0:(now-start)/1000;
+  const w=still?0:Math.min(t/1.25,1);
+  const moving=from && !still && w<1;
+  const home=mode==='home',free=mode==='free';
+  let x,y,r,s;
+  if(home){
+    s=tall?.74:narrow?.61:.80;
+    x=180+sin(t*2)*2;
+    y=408-offset-s*108+sin(t*3)*1.3;
+    r=sin(t*1.8)*3;
+  }else if(free){
+    x=304+129*sin(t*1.07);y=(tall?206:narrow?144:228)+(narrow?41:84)*sin(t*2.14);
+    s=tall?.75:narrow?.61:.84;r=cos(t*2.14)*-14;
+  }else{
+    x=(tall?307:narrow?323:302)+sin(t*1.6)*18;y=(tall?200:narrow?150:264)+sin(t*3.2)*9;
+    s=tall?.92:narrow?.74:1;r=sin(t*1.6)*7-5;
+  }
+  if(moving){
+    const f=w*w*(3-2*w),q=sin(w*PI);
+    x=from.x*(1-f)+x*f;
+    y=from.y*(1-f)+y*f-q*(narrow?37:81);
+    s=from.s*(1-f)+s*f;
+    r=from.r*(1-f)+r*f+sin(w*PI*2)*17;
+  }
+  locationNow={x,y,r,s};
+  put('#flight',x,y,r,s);
+  const flap=home&&!moving?84:sin(t*(moving?22:free?14:8))*24+6;
+  put('#leftWing',0,0,flap,home&&!moving?.58:1);
+  put('#rightWing',0,0,flap,home&&!moving?.6:1);
+  put('#legs',0,0,sin(t*4)*6);
+  const blink=!still&&(t+.47)%3.8<.13;
+  $('#eyes').setAttribute('transform',blink?'translate(0 -26) scale(1 .1)':'');
+  put('#pupils',home?1:free?cos(t*1.07)*7:Math.tanh(4*sin(t*1.6))*7,home?3:sin(t*2.1)*3);
+  put('#mood',0,0,sin(6*t)*4);
+  put('#love',214,361-sin(t*2.2)*6,-15+sin(t*3)*6,.84+sin(t*3)*.05);
+  const endX=x+86*s, endY=y+31*s+offset;
+  const trail=tall?'M228 389 C281 355 331 481 454 432 C558 391 494 322 458 361 C428 391 526 410 529 348 Q530 305 ':narrow?'M238 396 C317 437 385 497 494 431 C574 389 500 370 497 404 C494 445 590 410 551 385 Q537 370 ':'M228 389 C281 355 331 481 454 432 C558 391 494 322 458 361 C428 391 526 410 529 348 Q530 289 ';
+  $('#route').setAttribute('d',trail+endX+' '+endY);
+  if(!still)loop=requestAnimationFrame(animate);
+}
+portrait.addEventListener('change',layout);
+tallScreen.addEventListener('change',layout);
+reduced.addEventListener('change',layout);
+layout();
+let timer;
+$('#share').onclick=async()=>{
+  const url='https://xiaoqinnan3.github.io/tangled-bird/';
+  try{
+    if(navigator.share)await navigator.share({title:document.title,url});
+    else{
+      await navigator.clipboard.writeText(url);
+      $('#toast').textContent='分享链接已复制';
+      $('#toast').classList.add('show');
+      clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2200);
+    }
+  }catch(e){if(e.name!=='AbortError')window.prompt('复制分享链接',url)}
+};
+</script>
+</body>
+</html>
