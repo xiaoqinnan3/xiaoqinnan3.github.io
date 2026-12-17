@@ -999,7 +999,7 @@ function issueURL(e,sentence,signature){
   return url.href;
 }
 // 这里只填写 Appwrite 的公开项目 ID 和地址。不要放 API 密钥。
-const inbox={project:'',base:'https://sgp.cloud.appwrite.io/v1'};
+const inbox={project:'6b239b3b00263ec53a22',base:'https://sgp.cloud.appwrite.io/v1'};
 const ways=$('#ways'),emailInput=$('#mailAddress'),codeInput=$('#mailCode'),getCode=$('#getCode');
 const post=$('#sendQuote'),notice=$('#postNotice'),publicNotice=notice.innerHTML,statusLine=$('#receipt');
 let method=inbox.project?'anonymous':'github',busy=false,sent=false;
@@ -1029,10 +1029,10 @@ function renderMethods(){
   $('#logout').disabled=busy;
   letter.readOnly=credit.readOnly=busy;
   if(method==='github')notice.innerHTML=publicNotice;
-  else notice.textContent=(mail?'邮箱由 Appwrite 验证，首次登录会创建账号。邮箱不会公开。':'无需登录，留空署名即可匿名投稿。')+'入选后仅展示寄语和所填署名或出处。';
-  post.disabled=busy||sent;
+  else notice.textContent=(mail?'首次获取验证码会创建投稿账号，邮箱不公开。':'无需登录，留空署名即可匿名投稿。')+'稿件由 Appwrite（新加坡）保存，入选后仅展示寄语和所填署名或出处。';
+  post.disabled=busy||sent||(needLogin&&!tokenId);
   post.textContent=sent?'已送交审核':busy?'请稍候…':method==='github'?'前往 GitHub 确认投稿 ↗':
-    needLogin?(tokenId?'验证并投稿':'获取验证码'):(mail?'提交寄语':'匿名投稿');
+    needLogin?'验证并投稿':(mail?'提交寄语':'提交匿名寄语');
   countdown();
 }
 function chooseMethod(next){
