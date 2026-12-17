@@ -939,7 +939,7 @@ function orbit(canvas,e,t){
   c.fillStyle=core;c.shadowColor=e.color;c.shadowBlur=18;c.beginPath();c.arc(0,0,12,0,tau);c.fill();c.restore();
 }
 const stateMap={'Gas':'气态','Solid':'固态','Liquid':'液态','Expected to be a Solid':'固态（预测）','Expected to be a Gas':'气态（预测）'};
-// 只读取站长提交的纯文本。未审核的 GitHub Issue 不会在网页上渲染。
+// Appwrite 返回的已审核寄语和站长手动选入的 GitHub 寄语合并展示。
 const approved=new Map(),drafts=new Map();
 const write=$('#write'),letter=$('#letter'),credit=$('#credit');
 let pageIndex=0;
@@ -962,11 +962,25 @@ function showLine(index=0){
   $('#byline').textContent=item?(item.by?'— '+item.by:'读者投稿'):'元素寄语 · '+e.sym;
   $('#another').hidden=list.length===0;
 }
-if(location.protocol==='https:'||location.protocol==='http:'){
-  fetch('./reader-quotes.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(text=>{
-    readApproved(text);
-    if(detail.open&&!write.open)showLine();
-  }).catch(()=>{}); // 网络不可用仍可阅读全部内置寄语
+let manualQuotes='',cloudQuotes='',fetching=false,lastSync=0;
+function mergeQuotes(){
+  const sym=elements[selected]?.sym,previous=approved.get(sym);
+  approved.clear();
+  readApproved(manualQuotes+'\n'+cloudQuotes);
+  if(detail.open&&JSON.stringify(previous)!==JSON.stringify(approved.get(sym)))showLine();
+}
+async function refreshQuotes(force=false){
+  if(!/^https?:$/.test(location.protocol)||fetching||document.hidden||
+     (!force&&Date.now()-lastSync<15000))return;
+  fetching=true;lastSync=Date.now();
+  try{
+    const {entries}=await reviewApi();
+    if(!Array.isArray(entries)||entries.some(v=>typeof v!=='string'||/[\r\n]/.test(v)))throw Error('Invalid entries');
+    const next=entries.join('\n');
+    if(cloudQuotes!==next){cloudQuotes=next;mergeQuotes()}
+  }catch{
+    if(cloudQuotes){cloudQuotes='';mergeQuotes()}
+  }finally{fetching=false}
 }
 $('#another').onclick=()=>showLine(pageIndex+1);
 function onDraft(){
@@ -1000,6 +1014,24 @@ function issueURL(e,sentence,signature){
 }
 // 这里只填写 Appwrite 的公开项目 ID 和地址。不要放 API 密钥。
 const inbox={project:'6b239b3b00263ec53a22',base:'https://sgp.cloud.appwrite.io/v1'};
+async function reviewApi(submission){
+  const exec=await requestInbox('/functions/letter-review/executions',{
+    async:false,method:submission?'POST':'GET',path:'/',
+    body:submission?JSON.stringify(submission):''
+  },'POST',submission?.channel!=='email');
+  if(exec.status!=='completed'||exec.responseStatusCode!==(submission?201:200)){
+    throw Object.assign(new Error('Letter review failed'),{status:exec.responseStatusCode});
+  }
+  return JSON.parse(exec.responseBody);
+}
+if(/^https?:$/.test(location.protocol)){
+  fetch('./reader-quotes.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(text=>{
+    manualQuotes=text;mergeQuotes();
+  }).catch(()=>{});
+  refreshQuotes();
+  document.addEventListener('visibilitychange',()=>{if(detail.open)refreshQuotes()});
+  setInterval(()=>{if(detail.open&&!write.open)refreshQuotes()},30000);
+}
 const ways=$('#ways'),emailInput=$('#mailAddress'),codeInput=$('#mailCode'),getCode=$('#getCode');
 const post=$('#sendQuote'),notice=$('#postNotice'),publicNotice=notice.innerHTML,statusLine=$('#receipt');
 let method=inbox.project?'anonymous':'github',busy=false,sent=false;
@@ -1104,16 +1136,14 @@ async function deliver(){
     }
     accountEmail=emailInput.value;tokenId=codeInput.value='';
   }
-  const anonymous=method==='anonymous';
   const key=method+'|'+entry;
   if(!attempts.has(key))attempts.set(key,crypto.randomUUID());
   const rowId=attempts.get(key);
   try{
-    const result=await requestInbox('/tablesdb/letters/tables/'+method+'/rows',
-      {rowId,data:{entry},permissions:[]},'POST',anonymous);
-    if(result.$id!==rowId)throw Error('No receipt');
+    const result=await reviewApi({channel:method,rowId,entry});
+    if(result.rowId!==rowId)throw Error('No receipt');
   }catch(error){
-    if(!anonymous&&error.status===401){
+    if(method==='email'&&error.status===401){
       accountEmail=sessionCookie='';checked=false;
       error.hint='登录已失效，请重新获取验证码。';
     }
@@ -1135,6 +1165,7 @@ $('#letterForm').onsubmit=ev=>{
 };
 function openElement(i){
   clearSearch();selected=(i+118)%118;
+  refreshQuotes();
   const e=elements[selected],d=e.data;
   showLine();
   updateMini(selected);
