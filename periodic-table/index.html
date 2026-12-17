@@ -175,6 +175,66 @@ dd{margin:0;font-size:15px;overflow-wrap:anywhere}
   .axis:not(.series){font-size:23px}
   #mini{font-size:14px}
 }
+/* 元素寄语与投稿 */
+#detail{width:min(476px,94vw)}
+#detail .hero{min-height:144px}
+#detail #orbit{max-width:151px}
+#detail #big{font-size:clamp(52px,9vw,70px)}
+#properties div{padding:8px 0}
+.thought{position:relative;margin:4px 0 16px;border-radius:12px;padding:13px 15px 9px;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--col) 10%,#101d2c),#0e1929);
+  border:1px solid color-mix(in srgb,var(--col) 24%,#172234)}
+.thought blockquote{font:500 16px/1.65 "Songti SC","Microsoft YaHei",sans-serif;letter-spacing:.025em;margin:0 0 7px 24px;
+  color:#f5faff;overflow-wrap:anywhere;text-wrap:pretty}
+.thought:before{content:'“';position:absolute;top:6px;left:12px;font:40px Georgia,serif;color:var(--col)}
+#byline{font-size:12px;color:#aec2d7;overflow-wrap:anywhere;flex:1}
+.thought button{flex-shrink:0;padding:6px 4px;gap:5px;color:var(--col);border-radius:6px;font-size:13px}
+.thought svg{width:15px;height:15px}
+#write{background:linear-gradient(135deg,#142438,#0a1220)}
+#write form{margin:0;display:grid;gap:14px}
+#write h2{font-size:19px}
+#write .intro{font-size:13px;color:#adc4dc;margin:0;line-height:1.7}
+#write label{font-size:14px;display:block}
+#write small,#count{font-size:12px;color:var(--muted)}
+#write .field{display:block;width:100%;margin-top:7px;border:1px solid #364967;border-radius:10px;background:#0a1320;
+  color:#f3f9ff;font-family:inherit;font-size:16px;line-height:1.65;padding:10px 12px;resize:vertical;user-select:text}
+#write .field:focus{border-color:var(--col);outline:none}
+#write .field::placeholder{color:#7a92a9;font-size:14px}
+#write .notice{background:#172639;color:#c8d9ec;line-height:1.7;padding:11px 13px;border-radius:10px;font-size:13px;margin:0}
+#write .notice b{color:#ffe3ad;font-weight:600}
+#sendQuote{background:var(--col);border-radius:11px;min-height:45px;color:#061325;font-size:15px;font-weight:650}
+#sendQuote:hover{filter:brightness(1.08)}
+#write #handoff{font-size:13px;margin:0;line-height:1.65}
+#write #draftLink{color:var(--col);text-decoration:underline}
+#write .cancel{color:var(--muted);font-size:13px}
+#letter{white-space:pre-wrap}
+@media(max-width:810px){
+  .brand h1{font-size:15px;letter-spacing:0}
+  .brand{flex-shrink:0}
+  .searchbox input{width:clamp(56px,17vw,140px)}
+}
+@media(max-width:520px){
+  #detail{padding:14px 17px}
+  #detail .hero{min-height:120px}
+  #detail #orbit{max-width:128px}
+  #properties div{padding:7px 0}
+  .thought{margin-bottom:10px;padding:10px 10px 6px}
+  .thought blockquote{font-size:15px}
+  #write{padding:17px}
+  .brand h1{font-size:clamp(12px,3.5vw,16px)}
+  .brand>svg{width:25px}
+}
+@media(max-width:410px){#full{display:none}}
+@media(max-width:350px){.brand>svg{display:none}}
+@media(max-height:840px) and (min-width:521px){
+  #detail{padding:15px 23px}
+  #detail #orbit{max-width:122px}#detail .hero{min-height:122px}
+  #detail #big{font-size:54px}
+  #properties div{padding:6px 0}
+  #properties{margin-bottom:7px}
+  .thought{padding:10px 14px 6px;margin:6px 0 10px}
+  .thought blockquote{margin-bottom:4px}
+}
 </style>
 </head>
 <body>
@@ -224,12 +284,36 @@ dd{margin:0;font-size:15px;overflow-wrap:anywhere}
     <div><div id="atomic"></div><div id="big"></div><div id="ename"></div></div>
     <canvas id="orbit" width="450" height="450" aria-label="中性原子的电子分层示意"></canvas>
   </div>
+  <section class="thought" aria-label="元素寄语">
+    <blockquote id="line" aria-live="polite"></blockquote>
+    <div class="row"><span id="byline"></span>
+      <button id="another" hidden>换一句</button>
+      <button id="contribute" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l5 5M4 16l-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0Z"/></svg>我来投稿</button>
+    </div>
+  </section>
   <dl id="properties"></dl><p class="note" id="note"></p>
   <div class="row"><button id="prev">← 上一个</button><a id="source" target="_blank" rel="noopener">PubChem ↗</a><button id="next">下一个 →</button></div>
+</dialog>
+<dialog id="write" aria-labelledby="writeTitle">
+  <form id="letterForm">
+    <div class="row"><h2 id="writeTitle">写一句元素寄语</h2><button class="close icon" type="button" aria-label="关闭投稿">×</button></div>
+    <p class="intro">写下这个元素让你想到的一句话。引用他人的话时，请填上作者或出处。</p>
+    <label><span class="row"><span>你的寄语</span><span id="count">0 / 80</span></span>
+      <textarea class="field" id="letter" rows="3" placeholder="如果这个元素会说话，它会说什么？" required maxlength="80"></textarea>
+    </label>
+    <label>署名或出处 <small>（选填，最多 24 字）</small>
+      <input class="field" id="credit" maxlength="24" placeholder="昵称、作者或书名" autocomplete="off">
+    </label>
+    <p class="notice">下一步需登录 GitHub 并确认提交。<b>投稿内容和 GitHub 用户名会公开</b>，请勿填写隐私信息。站长选中后，寄语才会出现在周期表里。</p>
+    <button type="submit" id="sendQuote">前往 GitHub 确认投稿 ↗</button>
+    <p id="handoff" hidden>请在 GitHub 页面点击「Create」完成投稿。如果页面没有打开，<a id="draftLink" rel="noopener noreferrer" target="_blank">点击这里继续</a>。</p>
+    <button type="button" class="cancel" id="backToCard">返回元素详情</button>
+  </form>
 </dialog>
 <dialog id="intro">
   <div class="row"><h2>探索 118 种元素</h2><button class="close icon" aria-label="关闭">×</button></div>
   <p>点击元素查看资料，按左右方向键浏览相邻元素。按 / 搜索中文名、英文名、符号或原子序数。</p>
+  <p>每个元素都藏着一句寄语。点击「我来投稿」可通过 GitHub 公开投稿。收录后，用「换一句」浏览同一元素的其他寄语。</p>
   <p>选择图例可突出一类元素。点击「散开」让元素分散到空间，再点「聚合」回到之前的形态。</p>
   <p>拖动旋转，滚轮或双指缩放。放大平面周期表后，拖动可平移查看。点击定位图标恢复视角。</p>
   <label class="motion-setting">闲置时轻微起伏与光晕<input type="checkbox" id="breathe" checked></label>
@@ -358,6 +442,127 @@ const records=[
 ["117","Ts","Tennessine","294.211","","[Rn]7s2 7p5 5f14 6d10 (predicted)","","","","","+5, +3, +1, -1","Expected to be a Solid","","","","Halogen","2010"],
 ["118","Og","Oganesson","295.216","","[Rn]7s2 7p6 5f14 6d10 (predicted)","","","","","+6, +4, +2, +1, 0, -1","Expected to be a Gas","","","","Noble gas","2006"]
 ];
+// 元素寄语，按元素符号索引。内置短句均为本页创作。
+const messages={
+  H:'宇宙写下的第一个字，很轻。',
+  He:'偶尔也像气球一样，把牵挂交给一根线，自己去看看天。',
+  Li:'你给那么多人充过电，也该给自己留一格。',
+  Be:'有时，看得更远的秘诀，是把镜子磨得更仔细。',
+  B:'有些坚韧藏在透明的玻璃里，正如你藏起的那些努力。',
+  C:'铅笔芯和钻石里都有碳，你也可以有很多种活法。',
+  N:'天空把最多的位置，留给了安静的那一个。',
+  O:'先好好呼吸，再想下一步。',
+  F:'吸引力很强的时候，也别忘了给彼此留点距离。',
+  Ne:'白天没被看见的颜色，入夜后点亮了整条街。',
+  Na:'愿你的日子有盐有味，也有一盏等你回家的路灯。',
+  Mg:'那年你举起相机，一小团白光替我们留住了夏天。',
+  Al:'轻一点，也能撑起一双飞越大洋的翅膀。',
+  Si:'一粒沙也有机会，参与计算星星的距离。',
+  P:'划亮一根火柴，就能看清手边的那扇门。',
+  S:'温泉边那股熟悉的气味，是大地寄来的明信片。',
+  Cl:'游泳池边的夏天，是从你终于敢把头埋进水里开始的。',
+  Ar:'有时，安静地守在一旁，就能护住别人的光。',
+  K:'果树把一年的耐心，都藏进了秋天的甜里。',
+  Ca:'小时候总想快快长高，后来才知道，骨头也要慢慢长。',
+  Sc:'加一点点勇气，就够你蹬出骑车的第一脚。',
+  Ti:'轻盈和坚强，可以住在同一副骨架里。',
+  V:'弹簧被压低的时候，仍然记得自己舒展的样子。',
+  Cr:'擦亮旧车铃，听听小时候的自己骑到了哪里。',
+  Mn:'再硬的钢轨，也是一段一段接到远方的。',
+  Fe:'铁可以铸成锚，也可以铺成通往远方的路。',
+  Co:'愿你把今天的忧郁，调成一笔漂亮的钴蓝。',
+  Ni:'一枚旧硬币在口袋里，陪我走过了许多没钱远行的日子。',
+  Cu:'隔着千山万水，一根细细的铜线就能把声音送到家。',
+  Zn:'风雨来时，愿你也有人护着。',
+  Ga:'有些看起来坚硬的心，握在手里就慢慢融化了。',
+  Ge:'换个波段看看，黑夜里也有温暖的轮廓。',
+  As:'给复杂的事物多看一面，也给自己多一次判断的机会。',
+  Se:'恰到好处，常常比多多益善更难。',
+  Br:'海有自己的气息，你也可以有自己的脾气。',
+  Kr:'名字里藏着一个“隐”字，也照样能在灯里发光。',
+  Rb:'时间走得再准，也要留几分钟给意外的好事。',
+  Sr:'烟花里那一抹红，值得你从忙碌里抬一次头。',
+  Y:'屏幕亮起时，愿你看到一条等了很久的好消息。',
+  Zr:'有些小小的晶体，替地球记了几十亿年的日记。',
+  Nb:'当阻力渐渐消失，记得最初推你一把的人。',
+  Mo:'高温里仍能守住形状，是另一种沉着。',
+  Tc:'自然留下的空格，也可以由好奇心来填写。',
+  Ru:'一支耐用的笔，最想遇见一个愿意写下去的人。',
+  Rh:'镜子只照见此刻，照不见你一路走来的勇气。',
+  Pd:'给改变一个合适的条件，有些路就忽然走得通了。',
+  Ag:'老照片上的银，替我们记住了当年的光。',
+  Cd:'调色盘上那抹明黄，让阴天也有了向日葵。',
+  In:'指尖轻轻一点，就能和远方的人说声晚安。',
+  Sn:'一个小小的焊点，接通了整台收音机的歌声。',
+  Sb:'把铅字一枚枚排好，故事就有了被读到的可能。',
+  Te:'名字来自大地，目光尽管投向天空。',
+  I:'海风吹过一片海带，远方也就有了家常的味道。',
+  Xe:'一束微弱而持久的推力，也能把飞船送向深空。',
+  Cs:'一秒可以分得很细，也可以刚好够你说一句“我愿意”。',
+  Ba:'如果夜空需要一点绿，就把春天放进烟花里。',
+  La:'一长排陌生的名字，从你肯读出第一个开始变得熟悉。',
+  Ce:'镜片越磨越亮，眼前的路也一点点清楚起来。',
+  Pr:'愿你在相似的日子里，依然认得出每一种绿。',
+  Nd:'耳机里小小的磁铁，把整支乐队带上了末班车。',
+  Pm:'借一点普罗米修斯的火，照亮还没走过的路。',
+  Sm:'愿你在热烈过后，依然记得心之所向。',
+  Eu:'一张纸币迎着紫外光，才露出它藏好的星星。',
+  Gd:'有些细节，换一种对比才看得清。',
+  Tb:'眼里留一点绿，冬天就有了盼头。',
+  Dy:'难找的东西，值得慢慢找，尤其是自己的方向。',
+  Ho:'把一束光收得很细，也能做成很精巧的事。',
+  Er:'愿每一句长途跋涉的话，抵达时依旧清晰。',
+  Tm:'世界那么大，连遥远的北方也能住进一个名字里。',
+  Yb:'和别人来自同一个地方，也能走出自己的路。',
+  Lu:'走到这一行的末尾，才知道每一个位置都不可替代。',
+  Hf:'当你觉得进展太快，允许自己把节奏调慢。',
+  Ta:'给心里留一点余量，接住生活偶尔的起伏。',
+  W:'当年的小灯泡里，一根细丝就撑起了整晚的阅读。',
+  Re:'飞机掠过云层时，也请记得那些在高温里工作的叶片。',
+  Os:'有分量的心意，有时只占信封里很小的一角。',
+  Ir:'薄薄一层岩石，也能留下星球相撞的证词。',
+  Pt:'岁月磨过指环，留下两个人一起生活的纹路。',
+  Au:'淘金的人懂得，筛掉的每一把沙都算数。',
+  Hg:'温度计里的银线起起落落，日子有冷暖，心情也可以。',
+  Tl:'光谱里一条新绿的线，足以让人想起枝头的嫩芽。',
+  Pb:'卸下背包才发现，有些重量根本不用带到明天。',
+  Bi:'长成台阶的晶体，也能把每一级都染成彩虹。',
+  Po:'离故乡很远的时候，也可以把故乡写进自己的发现里。',
+  At:'罕见的相遇，值得一次认真的道别。',
+  Rn:'给房间开一扇窗，也给心里的旧事透透气。',
+  Fr:'即使停留得很短，也可以有一个被记住的名字。',
+  Ra:'愿你在找寻光的路上，也记得照顾自己。',
+  Ac:'换到表格下方，依旧可以领起新的一行。',
+  Th:'雷神的名字很响，岩石里的时光却很安静。',
+  Pa:'走在前面的人，偶尔也需要回头认一认路。',
+  U:'岩石里的钟走得很慢，却能回答山有多老。',
+  Np:'越过已知的边界，下一颗星就有了名字。',
+  Pu:'离太阳很远，还有一颗人造的心在为探测器供暖。',
+  Am:'愿每一声提醒，都赶在需要帮助的时刻之前。',
+  Cm:'两个人并肩走过的路，后来成了一个元素的名字。',
+  Bk:'一座城最好的纪念，也许是从那里出发的好奇心。',
+  Cf:'愿你在熟悉的地方，也能发现地图上没有的新风景。',
+  Es:'小时候追着光跑的问题，长大后也值得继续问。',
+  Fm:'把大问题拆小，先算算一张纸上能算的那一步。',
+  Md:'留一个空位给未来，是对未知很温柔的信任。',
+  No:'奖项只写得下一行字，喜欢一件事却可以写满一生。',
+  Lr:'绕过许多圈，有时正是为了加速出发。',
+  Rf:'穿过一片薄薄的金箔，人们看见了原子深处的秘密。',
+  Db:'有些答案，藏在相隔很远的两张实验桌之间。',
+  Sg:'能亲眼看见自己的名字走进课本，真是一件奇妙的事。',
+  Bh:'旧模型也能成为台阶，送后来的人看得更远。',
+  Hs:'从地图上小小的一点出发，名字也能走遍世界。',
+  Mt:'晚到的掌声，改变不了你当年做成的事。',
+  Ds:'一座城市和一个瞬间，也能在周期表里长久相逢。',
+  Rg:'有些光穿过了我们，才让我们看见自己。',
+  Cn:'换一个中心，原来绕不开的事就有了新的轨道。',
+  Nh:'日出之前，已经有人为这一刻守了很多个夜晚。',
+  Fl:'把微弱的信号再听一遍，也许那就是你等的回答。',
+  Mc:'有些远行，从一封写给同行的信开始。',
+  Lv:'相隔一片海的人，也能一起写下同一个答案。',
+  Ts:'一场接力里，抵达终点的那一步属于很多人。',
+  Og:'我在第 118 格，等你把故事写到下一行。'
+};
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const {cos,sin,sqrt,min,max,abs,PI}=Math,tau=2*PI,clamp=(v,l,h)=>max(l,min(h,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
@@ -705,9 +910,75 @@ function orbit(canvas,e,t){
   c.fillStyle=core;c.shadowColor=e.color;c.shadowBlur=18;c.beginPath();c.arc(0,0,12,0,tau);c.fill();c.restore();
 }
 const stateMap={'Gas':'气态','Solid':'固态','Liquid':'液态','Expected to be a Solid':'固态（预测）','Expected to be a Gas':'气态（预测）'};
+// 只读取站长提交的纯文本。未审核的 GitHub Issue 不会在网页上渲染。
+const approved=new Map(),drafts=new Map();
+const write=$('#write'),letter=$('#letter'),credit=$('#credit');
+let pageIndex=0;
+function readApproved(text){
+  for(const row of text.split(/\r?\n/)){
+    if(!row.trim()||row.trimStart().startsWith('#'))continue;
+    const fields=row.split(/[|｜]/).map(v=>v.trim());
+    const [sym,line,by='']=fields;
+    if(!Object.hasOwn(messages,sym)||!line||line.length>80||by.length>24||fields.length>3)continue;
+    const arr=approved.get(sym)||[];
+    if(line===messages[sym]||arr.some(v=>v.line===line))continue;
+    arr.unshift({line,by});approved.set(sym,arr);
+  }
+}
+function showLine(index=0){
+  const e=elements[selected],list=approved.get(e.sym)||[];
+  pageIndex=index%(list.length+1);
+  const item=list[pageIndex];
+  $('#line').textContent=item?.line||messages[e.sym];
+  $('#byline').textContent=item?(item.by?'— '+item.by:'读者投稿'):'元素寄语 · '+e.sym;
+  $('#another').hidden=list.length===0;
+}
+if(location.protocol==='https:'||location.protocol==='http:'){
+  fetch('./reader-quotes.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(text=>{
+    readApproved(text);
+    if(detail.open&&!write.open)showLine();
+  }).catch(()=>{}); // 网络不可用仍可阅读全部内置寄语
+}
+$('#another').onclick=()=>showLine(pageIndex+1);
+function onDraft(){
+  $('#count').textContent=letter.value.length+' / 80';
+  letter.setCustomValidity(letter.value&&!letter.value.trim()?'请输入寄语内容。':'');
+  $('#handoff').hidden=true;
+  drafts.set(selected,[letter.value,credit.value]);
+}
+letter.oninput=credit.oninput=onDraft;
+$('#contribute').onclick=()=>{
+  const e=elements[selected];
+  write.style.setProperty('--col',e.color);
+  $('#writeTitle').innerHTML='写给 '+glyph(e.n)+' · '+e.sym;
+  [letter.value,credit.value]=drafts.get(selected)||['',''];
+  onDraft();write.showModal();write.scrollTop=0;
+};
+$('#backToCard').onclick=()=>write.close();
+function plain(v){
+  return v.replace(/[|｜]/g,'／').replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim();
+}
+function issueURL(e,sentence,signature){
+  const url=new URL('https://github.com/xiaoqinnan3/xiaoqinnan3.github.io/issues/new');
+  url.searchParams.set('title','[元素寄语] '+e.n+' · '+e.sym+' '+e.cn);
+  const row=[e.sym,plain(sentence),plain(signature)].filter(Boolean).join('｜');
+  url.searchParams.set('body',[
+    '想为第 '+e.n+' 号元素 '+e.cn+'（'+e.sym+'）留一句话。','',
+    '    '+row,'','我同意将这条寄语及所填署名或出处展示在元素周期表中。'
+  ].join('\n'));
+  return url.href;
+}
+$('#letterForm').onsubmit=ev=>{
+  ev.preventDefault();
+  if(!plain(letter.value)){letter.setCustomValidity('请输入寄语内容。');letter.reportValidity();return}
+  const link=$('#draftLink');
+  link.href=issueURL(elements[selected],letter.value,credit.value);
+  $('#handoff').hidden=false;link.click();
+};
 function openElement(i){
   clearSearch();selected=(i+118)%118;
   const e=elements[selected],d=e.data;
+  showLine();
   updateMini(selected);
   detail.style.setProperty('--col',e.color);
   $('#className').innerHTML='<i class="dot"></i>　'+groups[e.group][1];
@@ -773,7 +1044,7 @@ search.onkeydown=e=>{
 };
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find')&&!results.hidden)clearSearch()});
 document.addEventListener('keydown',e=>{
-  if(e.target===search||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(write.open||e.target===search||e.metaKey||e.ctrlKey||e.altKey)return;
   if(detail.open){
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();openElement(selected+(e.key==='ArrowLeft'?-1:1))}
     return;
