@@ -208,6 +208,21 @@ dd{margin:0;font-size:15px;overflow-wrap:anywhere}
 #write #draftLink{color:var(--col);text-decoration:underline}
 #write .cancel{color:var(--muted);font-size:13px}
 #letter{white-space:pre-wrap}
+#ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border:1px solid #2e4058;border-radius:13px;background:#081221}
+#ways button{font-size:14px;color:#a5b8d0;min-height:37px;border-radius:9px;gap:6px}
+#ways button[aria-pressed=true]{color:var(--col);background:color-mix(in srgb,var(--col) 12%,#101c2b);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--col) 35%,transparent)}
+#mailBox{display:grid;gap:10px}
+#mailBox .row{align-items:stretch}
+#mailBox .field{min-width:0;margin:0}
+#mailBox button{white-space:nowrap;color:var(--col);font-size:13px;padding:0 10px;border:1px solid #3c526b;border-radius:10px}
+#mailBox #signedIn{align-items:center;color:#bdd0df;font-size:13px;overflow-wrap:anywhere}
+#mailBox #logout{padding:8px 11px}
+#mailCode{letter-spacing:.22em}
+#mailCode::placeholder{letter-spacing:0}
+#receipt{margin:0;line-height:1.55;font-size:14px;color:var(--col)}
+#receipt[data-error=true]{color:#ffbe98}
+@media(max-width:365px){#ways svg{display:none}#ways button{font-size:13px}}
+@media(max-height:730px){#write form{gap:10px}#write .field{padding:7px 10px}#write .intro{display:none}}
 @media(max-width:810px){
   .brand h1{font-size:15px;letter-spacing:0}
   .brand{flex-shrink:0}
@@ -298,13 +313,27 @@ dd{margin:0;font-size:15px;overflow-wrap:anywhere}
   <form id="letterForm">
     <div class="row"><h2 id="writeTitle">写一句元素寄语</h2><button class="close icon" type="button" aria-label="关闭投稿">×</button></div>
     <p class="intro">写下这个元素让你想到的一句话。引用他人的话时，请填上作者或出处。</p>
+    <div id="ways" role="group" aria-label="投稿方式" hidden>
+      <button type="button" data-way="anonymous"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>匿名投稿</button>
+      <button type="button" data-way="email"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>邮箱登录</button>
+      <button type="button" data-way="github"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>GitHub</button>
+    </div>
+    <div id="mailBox" hidden>
+      <div class="row" id="mailFields">
+        <input id="mailAddress" class="field" aria-label="邮箱地址" type="email" autocomplete="email" placeholder="输入邮箱地址" maxlength="254" required disabled>
+        <button type="button" id="getCode">发送验证码</button>
+      </div>
+      <input id="mailCode" class="field" aria-label="邮箱验证码" inputmode="numeric" autocomplete="one-time-code" placeholder="填写邮件中的 6 位验证码" pattern="[0-9]{6}" maxlength="6" required hidden disabled>
+      <div id="signedIn" class="row" hidden><span id="accountLabel"></span><button id="logout" type="button">退出登录</button></div>
+    </div>
     <label><span class="row"><span>你的寄语</span><span id="count">0 / 80</span></span>
       <textarea class="field" id="letter" rows="3" placeholder="如果这个元素会说话，它会说什么？" required maxlength="80"></textarea>
     </label>
     <label>署名或出处 <small>（选填，最多 24 字）</small>
       <input class="field" id="credit" maxlength="24" placeholder="昵称、作者或书名" autocomplete="off">
     </label>
-    <p class="notice">下一步需登录 GitHub 并确认提交。<b>投稿内容和 GitHub 用户名会公开</b>，请勿填写隐私信息。站长选中后，寄语才会出现在周期表里。</p>
+    <p class="notice" id="postNotice">下一步需登录 GitHub 并确认提交。<b>投稿内容和 GitHub 用户名会公开</b>，请勿填写隐私信息。站长选中后，寄语才会出现在周期表里。</p>
+    <p id="receipt" role="status" hidden></p>
     <button type="submit" id="sendQuote">前往 GitHub 确认投稿 ↗</button>
     <p id="handoff" hidden>请在 GitHub 页面点击「Create」完成投稿。如果页面没有打开，<a id="draftLink" rel="noopener noreferrer" target="_blank">点击这里继续</a>。</p>
     <button type="button" class="cancel" id="backToCard">返回元素详情</button>
@@ -313,7 +342,7 @@ dd{margin:0;font-size:15px;overflow-wrap:anywhere}
 <dialog id="intro">
   <div class="row"><h2>探索 118 种元素</h2><button class="close icon" aria-label="关闭">×</button></div>
   <p>点击元素查看资料，按左右方向键浏览相邻元素。按 / 搜索中文名、英文名、符号或原子序数。</p>
-  <p>每个元素都藏着一句寄语。点击「我来投稿」可通过 GitHub 公开投稿。收录后，用「换一句」浏览同一元素的其他寄语。</p>
+  <p>每个元素都藏着一句寄语。点击「我来投稿」写下你的想法，站长选中后会在这里展示。用「换一句」浏览同一元素的其他寄语。</p>
   <p>选择图例可突出一类元素。点击「散开」让元素分散到空间，再点「聚合」回到之前的形态。</p>
   <p>拖动旋转，滚轮或双指缩放。放大平面周期表后，拖动可平移查看。点击定位图标恢复视角。</p>
   <label class="motion-setting">闲置时轻微起伏与光晕<input type="checkbox" id="breathe" checked></label>
@@ -944,6 +973,7 @@ function onDraft(){
   $('#count').textContent=letter.value.length+' / 80';
   letter.setCustomValidity(letter.value&&!letter.value.trim()?'请输入寄语内容。':'');
   $('#handoff').hidden=true;
+  if(sent){sent=false;feedback('');renderMethods()}
   drafts.set(selected,[letter.value,credit.value]);
 }
 letter.oninput=credit.oninput=onDraft;
@@ -952,7 +982,7 @@ $('#contribute').onclick=()=>{
   write.style.setProperty('--col',e.color);
   $('#writeTitle').innerHTML='写给 '+glyph(e.n)+' · '+e.sym;
   [letter.value,credit.value]=drafts.get(selected)||['',''];
-  onDraft();write.showModal();write.scrollTop=0;
+  sent=false;onDraft();renderMethods();chooseMethod(method);write.showModal();write.scrollTop=0;
 };
 $('#backToCard').onclick=()=>write.close();
 function plain(v){
@@ -968,9 +998,137 @@ function issueURL(e,sentence,signature){
   ].join('\n'));
   return url.href;
 }
+// 这里只填写 Appwrite 的公开项目 ID 和地址。不要放 API 密钥。
+const inbox={project:'',base:'https://sgp.cloud.appwrite.io/v1'};
+const ways=$('#ways'),emailInput=$('#mailAddress'),codeInput=$('#mailCode'),getCode=$('#getCode');
+const post=$('#sendQuote'),notice=$('#postNotice'),publicNotice=notice.innerHTML,statusLine=$('#receipt');
+let method=inbox.project?'anonymous':'github',busy=false,sent=false;
+let accountEmail='',tokenId='',resendAt=0,clockId,sessionCookie='',checked=false;
+ways.hidden=!inbox.project;
+function feedback(message,error=false){
+  statusLine.textContent=message;statusLine.hidden=!message;statusLine.dataset.error=String(error);
+}
+function countdown(){
+  const seconds=Math.max(0,Math.ceil((resendAt-Date.now())/1000));
+  getCode.disabled=busy||seconds>0;
+  getCode.textContent=seconds?seconds+' 秒后重发':tokenId?'重新发送':'发送验证码';
+  if(!seconds)clearInterval(clockId);
+}
+function renderMethods(){
+  const mail=method==='email',needLogin=mail&&!accountEmail;
+  for(const b of all('#ways button')){
+    b.setAttribute('aria-pressed',String(b.dataset.way===method));b.disabled=busy;
+  }
+  $('#mailBox').hidden=!mail;
+  $('#mailFields').hidden=!needLogin;
+  $('#signedIn').hidden=!accountEmail;
+  $('#accountLabel').textContent=accountEmail?'已登录 · '+accountEmail.replace(/^(.).*@/,'$1•••@'):'';
+  emailInput.disabled=!needLogin||busy;
+  codeInput.hidden=!needLogin||!tokenId;
+  codeInput.disabled=busy||codeInput.hidden;
+  $('#logout').disabled=busy;
+  letter.readOnly=credit.readOnly=busy;
+  if(method==='github')notice.innerHTML=publicNotice;
+  else notice.textContent=(mail?'邮箱由 Appwrite 验证，首次登录会创建账号。邮箱不会公开。':'无需登录，留空署名即可匿名投稿。')+'入选后仅展示寄语和所填署名或出处。';
+  post.disabled=busy||sent;
+  post.textContent=sent?'已送交审核':busy?'请稍候…':method==='github'?'前往 GitHub 确认投稿 ↗':
+    needLogin?(tokenId?'验证并投稿':'获取验证码'):(mail?'提交寄语':'匿名投稿');
+  countdown();
+}
+function chooseMethod(next){
+  if(busy)return;
+  method=next;$('#handoff').hidden=true;feedback('');renderMethods();
+  if(next==='email'&&!checked){
+    perform(async()=>{
+      try{
+        const user=await requestInbox('/account');
+        accountEmail=user.email;
+      }catch(error){if(error.status!==401)throw error}
+      checked=true;
+    });
+  }
+}
+for(const b of all('#ways button'))b.onclick=()=>chooseMethod(b.dataset.way);
+async function requestInbox(path,data,verb=data?'POST':'GET',anonymous=false){
+  const headers={'X-Appwrite-Project':inbox.project};
+  if(data)headers['Content-Type']='application/json';
+  if(!anonymous&&sessionCookie)headers['X-Fallback-Cookies']=sessionCookie;
+  const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),16000);
+  try{
+    const r=await fetch(inbox.base+path,{method:verb,headers,body:JSON.stringify(data),
+      credentials:anonymous?'omit':'include',cache:'no-store',signal:controller.signal});
+    if(!r.ok)throw Object.assign(new Error('Appwrite'),{status:r.status});
+    const cookie=r.headers.get('X-Fallback-Cookies');
+    if(!anonymous&&cookie)sessionCookie=cookie;
+    return r.status===204?{}:await r.json();
+  }finally{clearTimeout(deadline)}
+}
+async function perform(task){
+  if(busy)return;
+  busy=true;feedback('');renderMethods();
+  try{await task()}
+  catch(error){
+    feedback(error.hint||(error.status===429?'操作太频繁，请稍后再试。':
+      error.status===409?'这条寄语可能已收到，请勿重复提交。':
+      '无法确认操作结果，草稿已保留。请检查网络后重试。'),true);
+  }finally{busy=false;renderMethods()}
+}
+emailInput.oninput=()=>{tokenId='';codeInput.value='';feedback('');renderMethods()};
+getCode.onclick=()=>{
+  if(getCode.disabled||!emailInput.reportValidity())return;
+  perform(async()=>{
+    const t=await requestInbox('/account/tokens/email',{userId:'unique()',email:emailInput.value.trim()});
+    tokenId=t.$id||t.userId;
+    if(!tokenId)throw Error('Missing token');
+    resendAt=Date.now()+60000;clockId=setInterval(countdown,1000);
+    codeInput.value='';feedback('验证码已发送，请查收邮件，也可以看看垃圾邮件。');
+    requestAnimationFrame(()=>codeInput.focus());
+  });
+};
+$('#logout').onclick=()=>perform(async()=>{
+  try{await requestInbox('/account/sessions/current',undefined,'DELETE')}
+  catch(error){if(error.status!==401)throw error}
+  sessionCookie=accountEmail=tokenId=emailInput.value=codeInput.value='';
+  feedback('已退出登录。');
+});
+const attempts=new Map();
+async function deliver(){
+  const target=selected;
+  const entry=[elements[target].sym,plain(letter.value),plain(credit.value)].filter(Boolean).join('｜');
+  if(method==='email'&&!accountEmail){
+    try{
+      await requestInbox('/account/sessions/token',{tokenId,secret:codeInput.value});
+    }catch(error){
+      if([400,401,404].includes(error.status))error.hint='验证码有误或已过期，请检查后重试。';
+      throw error;
+    }
+    accountEmail=emailInput.value;tokenId=codeInput.value='';
+  }
+  const anonymous=method==='anonymous';
+  const key=method+'|'+entry;
+  if(!attempts.has(key))attempts.set(key,crypto.randomUUID());
+  const rowId=attempts.get(key);
+  try{
+    const result=await requestInbox('/tablesdb/letters/tables/'+method+'/rows',
+      {rowId,data:{entry},permissions:[]},'POST',anonymous);
+    if(result.$id!==rowId)throw Error('No receipt');
+  }catch(error){
+    if(!anonymous&&error.status===401){
+      accountEmail=sessionCookie='';checked=false;
+      error.hint='登录已失效，请重新获取验证码。';
+    }
+    throw error;
+  }
+  attempts.delete(key);
+  if(selected===target){letter.value=credit.value='';onDraft();sent=true}
+  drafts.delete(target);feedback('已收到写给 '+elements[target].cn+' 的寄语，入选后会展示在元素卡片里。');
+}
 $('#letterForm').onsubmit=ev=>{
   ev.preventDefault();
+  if(busy||sent)return;
   if(!plain(letter.value)){letter.setCustomValidity('请输入寄语内容。');letter.reportValidity();return}
+  if(method==='email'&&!accountEmail&&!tokenId){getCode.click();return}
+  if(method!=='github'){perform(deliver);return}
   const link=$('#draftLink');
   link.href=issueURL(elements[selected],letter.value,credit.value);
   $('#handoff').hidden=false;link.click();
