@@ -1,0 +1,6 @@
+{
+  "name": "periodic-table-letters",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js"
+}
