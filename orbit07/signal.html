@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>071 讯号调谐 · 舱外有人</title>
+<style>
+:root{--bg:#02060d;--ink:#dbe7f4;--dim:#7f95ad;--ice:#9fd8ef;--orange:#ff7a1a;--line:rgba(159,216,239,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(100% 90% at 50% 0%,#0a2038,#02060d 65%);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 34px}
+h1{font-family:"Songti SC","STSong",serif;letter-spacing:.3em;font-size:clamp(22px,4vw,34px)}
+.sub{color:var(--dim);margin:12px 0 20px;text-align:center;line-height:1.9;font-size:14px;max-width:560px}
+.panel{width:min(880px,100%);border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(4,14,26,.72);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+canvas{width:100%;height:260px;display:block;border-radius:12px;background:#01040a;cursor:ew-resize;touch-action:none}
+.readout{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 2px 6px;font-variant-numeric:tabular-nums}
+#freq{font-size:30px;letter-spacing:.08em;color:var(--ice)}
+#state{color:var(--dim);align-self:center;letter-spacing:.14em;font-size:13px}
+.meter{height:8px;border-radius:99px;background:rgba(159,216,239,.14);overflow:hidden;margin:10px 0 18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3d7ea6,var(--orange));transition:width .12s}
+input[type=range]{width:100%;accent-color:var(--orange);height:34px;cursor:pointer}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border:1px solid var(--line);background:rgba(10,26,44,.8);color:var(--ink);padding:11px 22px;border-radius:999px;letter-spacing:.16em;font-size:14px;transition:.25s}
+button:hover{border-color:var(--orange);box-shadow:0 0 18px rgba(255,122,26,.35)}
+#msg{display:none;margin-top:20px;border:1px solid rgba(255,122,26,.55);border-radius:14px;padding:22px;line-height:2;background:radial-gradient(90% 160% at 90% 0%,rgba(255,122,26,.18),transparent 55%)}
+#msg .who{color:var(--orange);letter-spacing:.34em;font-size:12px}
+#msg p{font-family:"Songti SC","STSong",serif;font-size:clamp(18px,3vw,24px);letter-spacing:.06em}
+.hint{color:var(--dim);font-size:12.5px;margin-top:14px;letter-spacing:.1em;text-align:center}
+
+:root{--orange:#ff6937;--dim:#b1c3d8;color-scheme:dark;scrollbar-color:#485568 #0d1624}
+body{background:transparent;align-items:stretch;padding:0 2px 4px;min-height:0}
+h1,.hint{display:none}.sub{max-width:none;text-align:left;margin:0 0 17px;line-height:1.7}
+.panel{padding:0;background:none;border:0;box-shadow:none}
+canvas{height:clamp(115px,31vh,190px);border:1px solid #b2dbff26;border-radius:6px;background:linear-gradient(#040b15,#0c1c2c)}
+#freq{font:24px Consolas,monospace;letter-spacing:.01em;color:white}
+.meter{height:3px;margin:10px 0}.row{margin-top:6px}
+button{border-radius:6px;background:#ffffff0d;color:#fff;font-size:13px}
+#msg{margin-top:12px;padding:12px 18px;line-height:1.6;border-radius:6px}
+#msg p{font:16px/1.8 "Microsoft YaHei",sans-serif;letter-spacing:.02em}
+@media(max-width:560px){.sub{font-size:13px}.readout{gap:6px}#freq{font-size:19px}button{padding:10px 14px}#state{font-size:12px}#msg p{font-size:14px}}
+</style>
+</head>
+<body>
+<h1>讯 号 调 谐</h1>
+<p class="sub">深空噪声里埋着船员 071 的一段讯息。拖动波形或滑杆调频，也可用 ← → 方向键微调。越靠近，粒子越会聚成一条线，橙色标记越亮。稳住半秒即可解码。</p>
+<div class="panel">
+  <canvas id="cv" aria-label="讯号波形，拖动调频"></canvas>
+  <div class="readout"><span id="freq">— MHz</span><span id="state">尚未锁定</span></div>
+  <div class="meter"><i id="bar"></i></div>
+  <input id="dial" type="range" min="0" max="1000" value="120" aria-label="调谐频率">
+  <div class="row">
+    <button id="sound" type="button">开启声音</button>
+    <button id="mute" type="button" hidden>静音</button>
+    <button id="again" type="button" hidden>重新调谐</button>
+  </div>
+  <div id="msg" role="status">
+    <div class="who">讯号锁定 · 船员 071</div>
+    <p>“别救我。一分钟后，不管听见谁叫你，千万别出舱。”</p>
+    <p style="font-size:14px;color:var(--dim);font-family:inherit">——录音到此中断。舱外，敲击声还在继续。</p>
+  </div>
+</div>
+<p class="hint">声音只在点击后开启 · 可随时静音 · 本页完全离线运行</p>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const dial=document.getElementById('dial'),freqEl=document.getElementById('freq'),
+stateEl=document.getElementById('state'),bar=document.getElementById('bar'),
+msg=document.getElementById('msg'),again=document.getElementById('again');
+const TARGET=0.071+0.6; // 目标频点（隐藏，靠视觉线索寻找）
+let v=dial.value/1000,locked=false,hold=0,t0=performance.now();
+const P=Array.from({length:340},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.4,p:Math.random()*6.28}));
+function resize(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d}
+addEventListener('resize',resize);resize();
+const closeness=()=>Math.max(0,1-Math.abs(v-TARGET)/0.22);
+function draw(now){
+  const t=(now-t0)/1000,W=cv.width,H=cv.height,c=closeness();
+  ctx.clearRect(0,0,W,H);
+  // 频谱刻度与目标视觉线索：橙色辉光随接近增强
+  const gx=TARGET*W;
+  const grad=ctx.createRadialGradient(gx,H/2,0,gx,H/2,W*.28);
+  grad.addColorStop(0,'rgba(255,122,26,'+(0.05+c*0.30)+')');grad.addColorStop(1,'rgba(255,122,26,0)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(159,216,239,.14)';ctx.beginPath();
+  for(let i=1;i<10;i++){ctx.moveTo(W*i/10,0);ctx.lineTo(W*i/10,H)}ctx.stroke();
+  // 粒子：远离时散乱，接近时聚向正弦波形
+  for(const p of P){
+    const wave=.5+Math.sin(p.x*22+t*3.2)*(.05+c*.16);
+    const y=p.y*(1-c)+wave*c+Math.sin(t*2+p.p)*.012*(1-c);
+    const x=(p.x+Math.sin(t*.4+p.p)*.004*(1-c))*W;
+    ctx.fillStyle=c>.72?'rgba(255,150,60,.95)':'rgba(159,216,239,'+(.35+c*.6)+')';
+    ctx.beginPath();ctx.arc(x,y*H,p.s*(1+c),0,6.29);ctx.fill();
+  }
+  // 当前频点竖线
+  ctx.strokeStyle=locked?'#ff7a1a':'rgba(219,231,244,.85)';ctx.lineWidth=locked?3:1.6;
+  ctx.beginPath();ctx.moveTo(v*W,8);ctx.lineTo(v*W,H-8);ctx.stroke();
+  ctx.fillStyle=locked?'#ff7a1a':'#dbe7f4';
+  ctx.beginPath();ctx.arc(v*W,14,5,0,6.29);ctx.fill();
+  // 锁定判定：进入窄带并停留
+  if(!locked&&Math.abs(v-TARGET)<0.012){if(!hold)hold=now;if(now-hold>460)lock()}else hold=0;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function setV(n){if(locked)return;v=Math.min(1,Math.max(0,n));dial.value=Math.round(v*1000);render()}
+function render(){
+  freqEl.textContent=(118+v*42).toFixed(2)+' MHz';
+  const c=closeness();bar.style.width=Math.round(c*100)+'%';
+  stateEl.textContent=locked?'已锁定 · 071':c>.9?'讯号极强，稳住':c>.65?'正在接近':c>.35?'有微弱讯号':'只有噪声';
+  if(audio&&!muted){osc.frequency.value=180+c*520;gain.gain.value=locked?0:.009+c*.027;noiseGain.gain.value=locked?0:.05*(1-c)+.004}
+}
+dial.addEventListener('input',()=>setV(dial.value/1000));
+let drag=false;
+const pos=e=>{const r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.width};
+cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);setV(pos(e))});
+cv.addEventListener('pointermove',e=>{if(drag)setV(pos(e))});
+addEventListener("pointerup",()=>drag=false);addEventListener("pointercancel",()=>drag=false);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){setV(v-(e.shiftKey?.02:.004));e.preventDefault()}
+  if(e.key==='ArrowRight'){setV(v+(e.shiftKey?.02:.004));e.preventDefault()}
+});
+// 声音：点击才创建，可静音
+let audio=null,osc=null,gain=null,noiseGain=null,muted=false;
+const soundBtn=document.getElementById('sound'),muteBtn=document.getElementById('mute');
+soundBtn.onclick=()=>{
+  if(audio){audio.resume();return}
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  osc=audio.createOscillator();osc.type='sine';gain=audio.createGain();gain.gain.value=.02;
+  osc.connect(gain).connect(audio.destination);osc.start();
+  const len=audio.sampleRate*2,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const src=audio.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=audio.createBiquadFilter();f.type='bandpass';f.frequency.value=900;
+  noiseGain=audio.createGain();noiseGain.gain.value=.04;
+  src.connect(f).connect(noiseGain).connect(audio.destination);src.start();
+  soundBtn.hidden=true;muteBtn.hidden=false;render();
+};
+muteBtn.onclick=()=>{muted=!muted;if(audio)muted?audio.suspend():audio.resume();render();muteBtn.textContent=muted?'取消静音':'静音'};
+function lock(){
+  locked=true;dial.disabled=true;v=TARGET;dial.value=671;msg.style.display='block';again.hidden=false;render();
+  msg.scrollIntoView({block:"nearest"});if(audio&&!muted){[660,880,1320].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();
+    o.frequency.value=f;g.gain.setValueAtTime(.08,audio.currentTime+i*.16);
+    g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.16+.5);
+    o.connect(g).connect(audio.destination);o.start(audio.currentTime+i*.16);o.stop(audio.currentTime+i*.16+.55)})}
+}
+again.onclick=()=>{locked=false;dial.disabled=false;hold=0;msg.style.display='none';again.hidden=true;setV(Math.random()*.35);window.scrollTo(0,0)};
+render();
+</script>
+</body>
+</html>

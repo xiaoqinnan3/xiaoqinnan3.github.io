@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06090e">
+<title>舱外有人 · ORBIT 07 深空放映厅</title>
+<link rel="icon" href="media/orbit.svg">
+<link rel="stylesheet" href="orbit.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><path d="M8 7.8a5.7 5.7 0 0 0 0 8.4m8-8.4a5.7 5.7 0 0 1 0 8.4M5 4.7a10 10 0 0 0 0 14.6M19 4.7a10 10 0 0 1 0 14.6"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-reduce" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m0 6h-6v6M9 21v-6H3"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+</svg>
+<div class="space" aria-hidden="true">
+  <img class="hero" src="poster.jpg" fetchpriority="high" alt="">
+  <div class="shade"></div><canvas id="dust"></canvas><div class="flare"></div>
+</div>
+<header>
+  <a href="#home" id="brand" aria-label="Orbit 07 返回放映厅"><img src="media/orbit.svg" alt="">ORBIT<span>07</span></a>
+  <nav id="nav"><button class="home active" data-go="home">放映厅</button><button data-go="records">飞船档案</button><button data-go="signal">信号解码</button><button data-go="next">下集预告</button></nav>
+  <div class="tools">
+    <button id="amb" title="切换环境音" aria-label="环境音" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">环境音</span></button>
+    <span class="split"></span><button id="full" title="全屏" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+    <button id="menu" aria-label="菜单" aria-controls="nav" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main id="home">
+ <div class="intro">
+  <div class="introContent">
+   <div class="over"><i></i>原创科幻短剧<span></span><b>SCI-FI  SERIES</b></div>
+   <h1 aria-label="舱外有人"><img src="media/title.svg" alt="舱外有人"></h1>
+   <div class="episode"><strong>第一集</strong><em></em><strong>敲门声</strong><span></span><time>03:08</time><b>HD</b></div>
+   <p class="logline">飞船上只有林川一个人。<br>直到舱门外，响起了三声敲击。</p>
+   <div class="buttons">
+    <button class="primary" id="play"><svg><use href="#i-play"/></svg>播放正片</button>
+    <button class="secondary" data-go="signal"><svg><use href="#i-radio"/></svg>信号解码</button>
+   </div>
+  </div>
+  <div class="hud" aria-hidden="true"><div><i></i> EVA &nbsp;/&nbsp; CAM 07</div><span>ALT 408 KM</span><span id="mission">02:16:00</span></div>
+ </div>
+ <section class="strip" aria-label="章节选择">
+   <div class="striphead"><h2>章节选择</h2><b>CHAPTERS</b><div class="track"><i></i></div><div class="counter"><span id="first">01</span> / 08</div><button class="round" id="prev" aria-label="上一组章节"><svg><use href="#i-r"/></svg></button><button class="round" id="forward" aria-label="下一组章节"><svg><use href="#i-r"/></svg></button></div>
+   <div id="chapters"></div>
+ </section>
+</main>
+<dialog id="watch" aria-label="观看第一集">
+  <div class="playerTop"><span class="mini">ORBIT <b>07</b></span><span>第一集　敲门声</span><button class="round exit" aria-label="退出播放"><svg><use href="#i-x"/></svg></button></div>
+  <video playsinline preload="metadata" id="film" src="e01.mp4" poster="poster.jpg" controls></video>
+  <div class="playerFoot"><button class="round" id="backCh" aria-label="上一章"><svg><use href="#i-r"/></svg></button><span id="now"></span><button class="round" id="nextCh" aria-label="下一章"><svg><use href="#i-r"/></svg></button><a href="e01.mp4" download="舱外有人-第一集-敲门声.mp4">下载正片 ↓</a></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="panelTitle">
+  <div class="panelHead"><span class="mini">ORBIT <b>07</b>　/　<span id="label"></span></span><button class="round exit" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+  <h2 id="panelTitle"></h2>
+  <section id="records" hidden><div id="files"></div><button class="secondary" id="knock"><svg><use href="#i-play"/></svg><span>试听三声敲击</span></button></section>
+  <section id="next" hidden><img src="media/next.webp" alt="第二集拍摄参考图，林川听见了钟声" loading="lazy"><h3>第二集　倒走的钟 <small>筹备中</small></h3><p id="ep2text"></p><small>画面为第二集分镜参考</small></section>
+  <section id="signal" hidden><iframe title="互动调频器" sandbox="allow-scripts"></iframe></section>
+</dialog>
+<audio id="bed" preload="none" src="media/hull.mp3" loop></audio><audio id="sfx" preload="none" src="media/knock.wav"></audio>
+<script src="content.js"></script><script src="orbit.js"></script>
+</body></html>
