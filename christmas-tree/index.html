@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04151a">
-<title>星愿圣诞 · Merry Christmas</title>
+<title>星光圣诞 · Merry Christmas</title>
 <style>
 :root{color-scheme:dark;--gold:#ffdfa1;--muted:#e9e2ce;--glass:rgba(5,18,24,.58);--edge:#ffedbe43;--pad:clamp(18px,3vw,55px)}
 *{box-sizing:border-box}
@@ -94,22 +94,30 @@ dialog .seal{font:italic 19px Georgia,serif;color:#a6763d;text-align:center}
 }
 @media(max-height:560px) and (max-width:530px){.brand{display:none}header{justify-content:flex-end}.group button{min-width:32px}.themes{padding:2px}.themes button{width:22px}.themes button:before{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:880px),(max-aspect-ratio:1/1){
+  .group button:nth-child(2){flex:1.35}
+  .group button:first-child{flex:1.12}
+}
+@media(max-width:365px){.group button{gap:3px;padding:0 1px;font-size:12px}.group svg{width:15px}}
+@media(max-height:560px) and (orientation:landscape){.group button:nth-child(n){flex:1}}
+dialog h2{font-size:clamp(17px,4.9vw,22px);letter-spacing:.05em;color:#a0322c}
+dialog .signature{color:#14644b}
 </style>
 </head>
 <body>
-<main aria-label="拖动旋转，滚轮或双指缩放。点击星星许愿，点击礼物盒拆礼物。">
+<main aria-label="拖动旋转，滚轮或双指缩放。点击星星送出圣诞祝福，点击礼物盒拆礼物。">
   <canvas id="sky"></canvas><canvas id="scene"></canvas><canvas id="lights"></canvas>
   <div class="greeting"><h1>Merry Christmas</h1><div class="wish"><b>✦</b><span>圣诞快乐</span><b>✦</b></div></div>
 </main>
 <div id="targets">
-  <button title="点亮星愿" aria-label="点亮星愿"></button>
-  <button title="打开红色礼物 · 冬日孩童" aria-label="打开红色礼物 · 冬日孩童"></button>
-  <button title="打开金色礼物 · 一封信" aria-label="打开金色礼物 · 一封信"></button>
-  <button title="打开蓝色礼物 · 烟花" aria-label="打开蓝色礼物 · 烟花"></button>
+  <button title="点亮圣诞祝福" aria-label="点亮圣诞祝福"></button>
+  <button title="打开红色礼物 · 圣诞老人" aria-label="打开红色礼物 · 圣诞老人"></button>
+  <button title="打开金色礼物 · 圣诞贺卡" aria-label="打开金色礼物 · 圣诞贺卡"></button>
+  <button title="打开蓝色礼物 · 圣诞驯鹿" aria-label="打开蓝色礼物 · 圣诞驯鹿"></button>
 </div>
 <header>
 <div class="brand"><svg viewBox="-16 -16 32 32"><defs><path id="arm" d="M0 0V-15M-3.3-12 0-9l3.3-3M-4.2-8 0-5l4.2-3"/></defs>
-<use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg><span>星愿圣诞</span></div>
+<use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg><span>星光圣诞</span></div>
 <nav aria-label="播放和显示">
 <button class="glass" id="skip">跳过开场 <svg viewBox="0 0 24 24"><path d="m6 5 10 7-10 7zM19 5v14"/></svg></button>
 <button id="sound" aria-pressed="false" aria-label="播放音乐" title="播放音乐"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></button>
@@ -122,26 +130,26 @@ dialog .seal{font:italic 19px Georgia,serif;color:#a6763d;text-align:center}
 <footer>
 <div class="themes glass" aria-label="配色主题">
 <button style="--a:#ffda85;--b:#008765" title="经典鎏金"></button>
-<button style="--a:#ffced5;--b:#ec5a94" title="粉色星愿"></button>
+<button style="--a:#ffced5;--b:#ec5a94" title="玫瑰圣诞"></button>
 <button style="--a:#c8fcff;--b:#308deb" title="冰雪奇境"></button>
-<button style="--a:#e1afff;--b:#784aff" title="银河之梦"></button>
+<button style="--a:#e1afff;--b:#784aff" title="极夜紫光"></button>
 </div>
-<div class="group glass" aria-label="粒子形态">
+<div class="group glass" aria-label="圣诞粒子形态">
 <button title="圣诞树"><svg viewBox="0 0 24 24"><path d="m12 2 6 8h-3l5 5h-4l5 5H3l5-5H4l5-5H6zM12 20v2"/></svg><span>圣诞树</span></button>
-<button title="孩童"><svg viewBox="0 0 24 24"><circle cx="12" cy="3" r="1.8"/><path d="M4 10a8.5 7 0 0 1 16 0M4 12a8 8 0 0 0 16 0M8.5 15v.6M15.5 15v.6M10 18q2 1.8 4 0"/><rect x="2.5" y="9" width="19" height="3.4" rx="1.7"/></svg><span>孩童</span></button>
-<button title="星系"><svg viewBox="0 0 24 24"><path d="M3 13C5-1 25 2 18 12S1 18 10 10s12-2 10 3-7 9-13 6"/><circle cx="12" cy="12" r="1"/></svg><span>星系</span></button>
-<button title="心愿"><svg viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 2v6M16 5h6"/></svg><span>心愿</span></button>
+<button title="圣诞老人"><svg viewBox="0 0 24 24"><path d="M4 10Q5 2 12 2c5 0 7 4 8 6M5 13v2q0 4 7 7 7-3 7-7v-2M8 17q4-3 8 0M9 13.4v.6M15 13.4v.6"/><circle cx="21" cy="9" r="1.7"/><rect x="3" y="9" width="16" height="3" rx="1.5"/></svg><span>圣诞老人</span></button>
+<button title="圣诞驯鹿"><svg viewBox="0 0 24 24"><path d="M9 11Q3 6 5 2M5 6 2 4M8 9V4M15 11q6-5 4-9M19 6l3-2M16 9V4M7 14Q2 14 2 10q4 0 6 2M17 14q5 0 5-4-4 0-6 2M7 14a5 4 0 0 1 10 0c-1 5-2 8-5 8s-4-3-5-8M10 15h.1M14 15h.1M11 19h2"/></svg><span>驯鹿</span></button>
+<button title="圣诞祝福"><svg viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 2v6M16 5h6"/></svg><span>祝福</span></button>
 </div>
 <button class="action glass" id="burst" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7 3 3m14 4 4-4M7 17l-4 4m14-4 4 4M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="3"/></svg><span>粒子散开</span></button>
 </footer>
 <div id="toast" role="status"></div>
 <dialog aria-labelledby="salute">
-<button aria-label="关闭信件"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-<h2 id="salute">给小孩的一封信</h2>
+<button aria-label="关闭贺卡"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<h2 id="salute">一张来自北极的圣诞卡</h2>
 <div id="letter">
-<p></p>
-<p>累了就歇一会儿吧。合上书，看看窗外。你认真读过的每一页，都在悄悄陪着你。</p>
-<p>今晚先把这颗星星送给你。愿你走进考场的时候，心里有底，笔下有风。</p>
+<p>叮叮当，叮叮当！驯鹿踩着新雪，雪橇停在了你的窗前。</p>
+<p>圣诞老人把一小袋星光藏在松枝间，捎来壁炉的暖意、姜饼的甜香，还有一串清脆的铃声。</p>
+<p>愿你与喜欢的人围坐在灯火旁，享受这个闪闪发亮的圣诞夜。</p>
 </div>
 <div class="signature"></div><div class="seal">Merry Christmas</div>
 </dialog>
@@ -150,7 +158,7 @@ dialog .seal{font:italic 19px Georgia,serif;color:#a6763d;text-align:center}
 
 
 // 修改这些参数即可调整树的密度、灯串圈数、转速和雪量。
-const settings = { layers:11, turns:4.55, rotation:0.16, snow:235, density:1.18 };
+const settings = { layers:11, turns:4.55, rotation:0.16, snow:88, density:1.18 };
 const $ = s=>document.querySelector(s);
 const main=$('main'), sky=$('#sky'), scene=$('#scene'), lights=$('#lights');
 const bg=sky.getContext('2d'), fx=lights.getContext('2d');
@@ -290,8 +298,8 @@ function star(x,y,r){
 }
 
 
-// 修改这里的祝福即可同步更新星星彩蛋、心愿粒子和信末落款。
-const wishText='小孩一战成研！';
+// 修改这里的祝福即可同步更新星星彩蛋、节日粒子和贺卡落款。
+const wishText='圣诞快乐';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const all=s=>Array.from(document.querySelectorAll(s));
 const shapes=all('.group button'), themes=all('.themes button'), targets=all('#targets button');
@@ -309,27 +317,20 @@ const palettes=[
 const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255);
 let colors,ink;
 const N=data.length/stride, packed=new Float32Array(N*8);
-const galaxy=new Float32Array(N*3),words=galaxy.slice();
+const words=new Float32Array(N*3);
 const spark=new Float32Array(1024);
 for(let i=0;i<1024;i++) spark[i]=.5+.5*sin(i*tau/1024);
-for(let i=0;i<N;i++){
-  const r=pow(rand(),1.32),g=pow(r,.73)*5.5+Math.floor(rand()*3)*tau/3+noise()*(i%6?.28:2.9);
-  galaxy.set([r,g,noise()*(.087-.058*r)],3*i);
-}
-// 冬日孩童：在帽子、脸、衣物和四肢的三维曲面上分布粒子。
-const child=galaxy.slice(),posed=galaxy.slice(),joints=new Uint8Array(N);
-const childMat=new Uint8Array(N),childLight=new Float32Array(N);
-const cells=new Uint16Array(N),front=new Float32Array(192*192);
+// 两个角色使用同一套三维曲面采样和关节动画。前景粒子会遮挡背面粒子。
+const front=new Float32Array(192*192);
 let outfit;
-function dressChild(i){
-  const [coat,scarf,mitt]=[
-    ['#ff1726','#0cc495','#ff3850'],['#ff3981','#be82ff','#ff6994'],
-    ['#2789ff','#3ce4ef','#2583f7'],['#9954ff','#ff61a2','#bc55ff']
-  ][i];
-  outfit=[coat,scarf,mitt,'#ffefca','#ffab72','#ff4451','#672c19','#5b9ee6','#ffcc53','#120807','#ffffff','#c46035'].map(rgb);
+function selectFabric(i){
+  const ribbon=['#15ce95','#fe7aae','#56ccff','#bf81ff'][i];
+  outfit=['#ff1621',ribbon,'#ce0b20','#fff4d9','#ffab72','#ff5360','#663019','#394258',
+          '#ffc440','#0b0505','#ffffff','#df7529','#b77d40','#fff2bb','#ff0011','#c6d8e5'].map(rgb);
 }
-function buildChild(){
-  // 材质序号：外套、围巾、手套、绒边、脸、脸颊、头发、裤子、金线、五官、高光。
+function makeFigure(deer){
+  const xyz=words.slice(),posed=words.slice(),joints=new Uint8Array(N),mat=new Uint8Array(N);
+  const lighting=new Float32Array(N),cells=new Uint16Array(N);
   const surfaces=[];
   function ball(count,joint,material,x,y,z,rx,ry,rz,rotation=0,lo=-1,hi=1,profile=null){
     const cs=cos(rotation),ss=sin(rotation);
@@ -341,56 +342,133 @@ function buildChild(){
         clamp(.66+.20*h-.14*r*cos(a)+.13*r*sin(a),.28,1)];
     }});
   }
-  // 头部、耳朵、刘海。五官贴着球面，转到侧面时不会穿透。
-  function face(x,y,z){
-    if(z<-42 || (abs(x)>200&&y>12))return 6;
-    const e=abs(x)-83;
-    if(z>0){
-      if((e/19)**2+((y+22)/28)**2<1)
-        return ((e+6)/7)**2+((y+12)/8)**2<1?10:9;
-      if(abs(e)<21&&abs(y-26+.018*e*e)<4)return 6;
-      if(abs(x)<42&&abs(y+81-.009*x*x)<5.8)return 9;
-      if(((abs(x)-139)/34)**2+((y+57)/17)**2<1)return 5;
-      if(y>52+20*cos(x*.048)+.00095*(85-abs(x))**2)return 6;
+  // 对每一截鹿角、四肢和帽尖建立局部坐标系，沿中心线逐渐收窄。
+  function tube(count,joint,m,from,to,r0,r1){
+    const [x,y,z]=from,dx=to[0]-x,dy=to[1]-y,dz=to[2]-z;
+    const len=Math.hypot(dx,dy,dz),xy=Math.hypot(dx,dy)||1;
+    surfaces.push({count,joint,sample(a,t){
+      const radius=mix(r0,r1,t),p=radius*cos(a),q=radius*sin(a);
+      return [x+dx*t-dy*p/xy-dx*dz*q/(xy*len),y+dy*t+dx*p/xy-dy*dz*q/(xy*len),
+        z+dz*t+xy*q/len,m,.75+.22*sin(a)];
+    }});
+  }
+  if(!deer){
+    // 圣诞老人：弯垂的绒帽和毛球、白眉、八字胡、层叠的胡须。
+    const face=(x,y,z)=>{
+      if(z<0||abs(x)>152)return 15;
+      const e=abs(x)-67;
+      if((e/21)**2+((y-3)/22)**2<1)return 9;
+      if(((abs(x)-110)/33)**2+((y+29)/22)**2<1)return 5;
+      return 4;
+    };
+    ball(10500,1,face,0,183,0,181,151,151);
+    ball(1900,1,3,0,283,-2,205,31,171,0,-1,1,h=>1-.09*h*h);
+    // 用弯曲的中心线控制圣诞帽的尖顶。
+    surfaces.push({count:4400,joint:1,sample(a,v){
+      const t=1-sqrt(1-v),r=188*(1-t)**.85;
+      return [r*cos(a)-222*t*t,284+508*t-463*t*t,148*(1-t)*sin(a),0,.78+.2*sin(a)];
+    }});
+    ball(940,1,3,-226,307,0,46,46,46);
+    for(const d of [-1,1]){
+      ball(320,1,4,179*d,174,0,23,38,29);
+      ball(255,1,3,d*71,233,136,39,10,11,-.17*d);
+      ball(20,1,10,d*66-4,194,146,5,5,4);
+      // 贴合脸部弧度的金丝镜框。
+      surfaces.push({count:215,joint:1,sample(a,t){
+        const x=d*65+cos(a)*39;
+        return [x,181+sin(a)*34,164-d*(x-d*65)*.26+4*t,8,.78];
+      }});
+      ball(750,1,3,d*148,100,67,39,80,43,-.31*d);
+      ball(880,1,3,d*61,109,158,75,30,34,-.25*d);
     }
-    return 4;
+    tube(68,1,8,[-27,177,174],[27,177,174],2,2);
+    ball(480,1,5,0,141,172,35,24,27);
+    ball(390,1,9,0,81,196,32,21,12);
+    ball(95,1,5,0,73,207,20,7,6);
+    ball(3300,1,15,0,42,60,159,148,114,0,-1,.65);
+    for(let k=-3;k<=3;k++){
+      const f=abs(k)/3;
+      ball(610,1,k%2?3:10,k*39,6+54*f,147-f*47,39,101-29*f,37,-.32*k/3);
+    }
+    // 圣诞红大衣、黑腰带和镂空黄铜扣。
+    ball(7000,0,(x,y,z)=>z>0&&abs(x)<16?3:0,0,-146,0,211,225,158,0,-.84,1);
+    ball(1850,0,9,0,-183,0,217,33,165,0,-1,1,()=>1);
+    for(const d of [-1,1]){
+      tube(122,0,8,[-43,-183+26*d,171],[43,-183+26*d,171],5,5);
+      tube(82,0,8,[42*d,-209,171],[42*d,-157,171],5,5);
+    }
+    ball(1350,0,3,0,-326,0,156,30,123,0,-1,1,h=>1-.12*h*h);
+    for(const d of [-1,1]){
+      ball(1110,0,0,d*80,-364,0,65,79,69);
+      ball(980,0,7,d*81,-444,6,65,63,73);
+      ball(960,0,7,d*93,-478,54,85,48,108);
+      ball(330,0,9,d*95,-513,51,86,13,105);
+      ball(430,0,8,d*85,-444,72,25,13,7);
+    }
+    // 背后的礼物袋和挥手的袖口。
+    ball(2900,0,11,-209,-63,-129,143,179,129,-.31);
+    ball(680,0,11,-254,112,-113,73,45,60,.34);
+    ball(380,0,8,-242,78,-101,59,15,53,.25);
+    ball(1700,0,0,-186,-67,18,68,142,63,-.66);
+    ball(490,0,3,-247,-149,43,60,25,61,-.61);
+    ball(830,0,1,-272,-188,59,49,59,51,-.31);
+    ball(170,0,1,-234,-178,92,22,28,22);
+    ball(1500,0,0,203,-46,-5,121,62,59,-.38);
+    ball(1240,2,0,300,-27,10,57,98,58,-.28);
+    ball(500,2,3,318,42,15,58,23,58,-.28);
+    ball(800,2,1,334,97,16,48,63,47,-.28);
+    ball(220,2,1,292,94,36,24,31,25,.5);
+  }else{
+    // 驯鹿：鹿角主干和分叉、白斑、红鼻子、胸前的铃铛。
+    const ax=-103;
+    const face=(x,y,z)=>{
+      const e=abs(x)-64;
+      if(z>0&&((e/19)**2+((y-3)/24)**2<1))return ((e+6)**2+(y-10)**2)<68?10:9;
+      if(z>0&&abs(e)<20&&abs(y-43+.014*e*e)<4)return 6;
+      if(y>52&&abs(x)<45&&((x+(y<87?23:0))**2+(y-76)**2<65||(x-23)**2+(y-76)**2<65||x*x+(y-98)**2<56))return 13;
+      return z>0&&y<-14&&abs(x)<102?13:11;
+    };
+    ball(8400,1,face,ax,96,56,159,147,134);
+    ball(1850,1,13,ax,34,161,101,64,64);
+    ball(890,1,(x,y,z)=>(x+14)**2+(y-11)**2<60&&z>0?10:14,ax,58,221,39,31,33);
+    ball(160,1,9,ax,11,219,23,5,6);
+    for(const d of [-1,1]){
+      ball(930,1,11,ax+d*166,171,10,92,43,40,d*.49);
+      ball(470,1,5,ax+d*171,174,41,60,22,19,d*.49);
+      function antler(path){
+        for(let j=1;j<path.length;j++){
+          const [x,y,z,r]=path[j-1],[u,v,w,t]=path[j];
+          tube(Math.round(Math.hypot(x-u,y-v)*(r+t)*.22),1,12,[ax+d*x,y,z],[ax+d*u,v,w],r,t);
+          ball(74,1,12,ax+d*u,v,w,t,t,t);
+        }
+      }
+      antler([[81,194,0,22],[112,304,-8,21],[194,353,-25,18],[234,411,-31,13],[243,478,-45,6]]);
+      antler([[116,302,-8,17],[74,366,7,13],[72,418,19,6]]);
+      antler([[191,353,-25,16],[165,431,-6,11],[177,500,2,6]]);
+      antler([[229,406,-31,12],[285,430,-46,8],[312,470,-35,4]]);
+      antler([[170,426,-5,10],[128,454,7,5]]);
+    }
+    // 颈部、胸毛与稍微转向观众的躯干。
+    ball(6200,0,(x,y,z)=>{
+      if(y<-64)return 13;
+      if(y>9&&z>0&&x>0&&x<168&&((x%49-24)**2+((y+18*Math.floor(x/49))%46-23)**2<74))return 13;
+      return 11;
+    },97,-186,-66,249,130,128,.02);
+    ball(2500,0,11,-77,-87,-4,107,173,102,.29);
+    ball(1500,0,13,-103,-166,55,78,128,59,.27);
+    ball(690,3,13,354,-115,-77,68,30,32,.72);
+    ball(1420,0,(x,y)=>abs(y)>23?8:0,-87,-57,21,130,32,122,.11,-1,1,h=>1-.02*h*h);
+    ball(540,0,8,-88,-110,147,32,32,32);
+    ball(120,0,9,-88,-122,176,17,4,4);
+    for(const [x,z,u,v] of [[-89,30,-109,-469],[-24,-119,-5,-462],[218,9,202,-472],[269,-155,310,-460]]){
+      const mid=(x+u)*.5+(x>0?23:-5);
+      ball(1010,0,11,x,-254,z,50,97,43);
+      tube(730,0,11,[x,-260,z],[mid,-373,z],37,24);
+      tube(570,0,12,[mid,-370,z],[u,v,z+8],24,20);
+      ball(230,0,13,u,v,z+8,24,14,24);
+      ball(390,0,6,u-8,v-27,z+9,36,29,36,.07);
+    }
   }
-  ball(13000,1,face,0,126,0,226,192,182,0,-1,.68);
-  for(const side of [-1,1]){
-    ball(440,1,4,side*221,102,-5,31,43,29);
-    ball(530,1,6,side*193,167,65,28,71,32,-side*.22);
-    ball(510,1,6,side*112,208,126,36,58,28,-.48);
-  }
-  // 带有菱形针织纹样和毛球的冬帽。
-  const knit=(x,y,z,a)=>{
-    const d=abs((a/tau*19+20)%1-.5)*2;
-    return (abs(d+abs(y-66)/30-.96)<.24||abs(y-108)<5)?3:0;
-  };
-  ball(7400,1,knit,0,239,0,235,210,196,0,0,1);
-  ball(3800,1,3,0,231,0,250,36,211,0,-1,1,h=>1-.072*h*h);
-  ball(1150,1,3,-48,477,-4,54,54,54);
-  // 外套、毛领、扣子、靴子。
-  ball(4900,0,(x,y,z)=>z>0&&abs(x)<5?8:0,0,-205,0,155,143,113,0,-1,1,h=>.99-.15*h-.095*h*h);
-  ball(1300,0,3,0,-339,0,166,24,118,0,-1,1,h=>1-.08*h*h);
-  for(const y of [-166,-228,-290])ball(90,0,8,0,y,117,12,12,8);
-  for(const s of [-1,1]){
-    ball(860,0,7,s*74,-397,0,57,83,65,s*.08);
-    ball(900,0,11,s*83,-480,23,73,52,95,-s*.04);
-    ball(390,0,3,s*79,-441,0,63,17,71,0,-1,1,h=>1-.08*h*h);
-    ball(280,0,8,s*84,-515,22,73,9,94);
-  }
-  // 两截袖子在肘部衔接。右前臂和手套共用同一个转轴。
-  ball(1300,0,0,-170,-166,0,54,133,58,-.58);
-  ball(420,0,3,-227,-248,6,53,21,58,-.58);
-  ball(700,0,2,-245,-285,12,48,54,51,-.3);
-  ball(180,0,2,-209,-274,49,21,27,19);
-  ball(1450,0,0,202,-137,-5,111,56,58,-.29);
-  ball(1200,2,0,304,-90,6,50,110,52,-.32);
-  ball(430,2,3,330,-17,9,52,23,56,-.32);
-  ball(850,2,2,346,36,9,48,63,46,-.32);
-  ball(220,2,2,301,31,20,22,30,24,.56);
-  ball(1900,0,(x,y)=>abs(y+18)<4?8:1,0,-67,21,179,46,145,-.06, -1,1,h=>1-.13*h*h);
-  ball(800,0,(x,y)=>abs(y+52)<8?8:1,-91,-151,106,38,104,22,-.27,-1,1,h=>1-.08*h*h);
   // 用黄金角错开相邻采样点。把同一零件的粒子打散到整批粒子中。
   const total=surfaces.reduce((n,s)=>n+s.count,0);
   let start=0,acc=0;
@@ -407,38 +485,41 @@ function buildChild(){
       const i=indices[j],a=(j*2.39996323)%tau;
       const [x,y,z,m,light]=s.sample(a,(j-start+.5)/(end-start));
       const fluff=m===3?3.4:1.2;
-      child.set([x+fluff*(unique()-.5),y+fluff*(unique()-.5),z+fluff*(unique()-.5)],i*3);
-      childMat[i]=m;joints[i]=s.joint;
-      childLight[i]=(m===10||m===8?1.2:light)*(.76+.24*unique())*(m===4||m===5?1.24:1);
+      xyz.set([x+fluff*(unique()-.5),y+fluff*(unique()-.5),z+fluff*(unique()-.5)],i*3);
+      mat[i]=m;joints[i]=s.joint;
+      lighting[i]=(m===10||m===8||m===14?1.16:light)*(.76+.24*unique())*
+        (m===4||m===5?1.27:m===7?1.5:m===0?1.24:1);
     }
     start=end;
   }
+  return {deer,xyz,posed,mat,lighting,joints,cells,visibility:new Float32Array(N)};
 }
-buildChild();
-function poseChild(){
-  const yaw=turn+.12*sin(clock*.83),cs=cos(yaw),ss=sin(yaw);
+const santaModel=makeFigure(false),deerModel=makeFigure(true);
+function poseFigure(model){
+  const {deer,xyz,posed,joints,cells}=model;
+  const yaw=turn+.115*sin(clock*.85),cs=cos(yaw),ss=sin(yaw);
   const cp=cos(pitch-.09),sp=sin(pitch-.09);
-  const wave=.075+.24*sin(clock*4.7)*(.68+.32*sin(clock*1.7));
+  const wave=.05+.29*sin(clock*4.7)*(.71+.29*sin(clock*1.7));
   const wc=cos(wave),ws=sin(wave);
-  const nod=.053*sin(clock*1.65)-.048,ns=sin(nod),nc=cos(nod);
+  const nod=deer?.085*sin(clock*1.7):.04*sin(clock*1.9)-.03,ns=sin(nod),nc=cos(nod);
   const lift=6*sin(clock*2.4)+3*pulse;
+  const pivot=deer?-103:0;
   front.fill(-1);
   for(let i=0;i<N;i++){
     const j=i*3;
-    let x=child[j],y=child[j+1],z=child[j+2];
+    let x=xyz[j],y=xyz[j+1],z=xyz[j+2];
     if(joints[i]===1){
-      const v=x*nc-(y+50)*ns;
-      y=x*ns+(y+50)*nc-50+lift;x=v;
+      const v=(x-pivot)*nc-(y+40)*ns;
+      y=(x-pivot)*ns+(y+40)*nc-40+lift;x=v+pivot;
     }else if(joints[i]===2){
-      const v=(x-282)*wc-(y+157)*ws;
-      y=(x-282)*ws+(y+157)*wc-157;x=v+282;
-    }
+      const v=(x-282)*wc-(y+86)*ws;
+      y=(x-282)*ws+(y+86)*wc-86;x=v+282;
+    }else if(joints[i]===3)y+=.24*(x-310)*sin(5*clock);
     const f=.00098,b=(x*ss+z*cs)*f;
     const vx=(x*cs-z*ss)*f,vy=y*f*cp-b*sp,vz=b*cp+y*f*sp;
     posed[j]=vx;posed[j+1]=vy;posed[j+2]=vz;
-    // 用低分辨率深度图挡住背面的粒子，避免发光的帽子、五官互相穿透。
-    const p=148*2.55/(2.55-vz);
-    const cell=Math.floor(96+vx*p)+192*Math.floor(96+vy*p);
+    const p=143*2.55/(2.55-vz);
+    const cell=clamp(Math.floor(96+vx*p),1,190)+192*clamp(Math.floor(96+vy*p),1,190);
     cells[i]=cell;
     for(let k=cell-192;k<=cell+192;k+=192){
       if(front[k-1]<vz)front[k-1]=vz;
@@ -446,6 +527,8 @@ function poseChild(){
       if(front[k+1]<vz)front[k+1]=vz;
     }
   }
+  // 两个角色之间切换时各自保留遮挡信息。
+  for(let i=0;i<N;i++)model.visibility[i]=clamp(1-(front[cells[i]]-posed[i*3+2]-.018)*25);
 }
 // 采样字体轮廓，窄屏时拆成两行，所有字形都由粒子组成。
 function sampleText(){
@@ -530,7 +613,7 @@ function gpu(gl){
     gl.disable(gl.BLEND);gl.disableVertexAttribArray(pos);gl.disableVertexAttribArray(tint);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(screen);gl.bindBuffer(gl.ARRAY_BUFFER,quad);
     gl.enableVertexAttribArray(uv);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,0,0);
-    gl.uniform4f(param,1-ground/H,clock,(weights[0]+weights[1])*clamp(2-scale),.69+pulse*.33);
+    gl.uniform4f(param,1-ground/H,clock,(weights[0]+weights[1]+weights[2])*clamp(2-scale),.69+pulse*.33);
     gl.uniform2f(pixel,1/W,1/H);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(uv);
   };
 }
@@ -554,8 +637,8 @@ function fallback(){
       }
       c.drawImage(cache.get(key),x,y,r,r);
     }
-    if(ground<h/dpr&&weights[0]+weights[1]>.2){
-      c.save();c.translate(0,ground*dpr);c.scale(1,-.55);c.globalAlpha=.22*(weights[0]+weights[1]);c.drawImage(copy,0,-ground*dpr);c.restore();
+    if(ground<h/dpr&&weights[0]+weights[1]+weights[2]>.2){
+      c.save();c.translate(0,ground*dpr);c.scale(1,-.55);c.globalAlpha=.22*(weights[0]+weights[1]+weights[2]);c.drawImage(copy,0,-ground*dpr);c.restore();
     }
   };
 }
@@ -568,19 +651,20 @@ init();
 scene.onwebglcontextlost=e=>e.preventDefault();
 scene.onwebglcontextrestored=()=>{init();dirty=true};
 function project(){
-  const [tree,kid,disk,word,dust]=weights;
+  const [tree,santa,deer,word,dust]=weights;
+  const figure=santa+deer;
   const opening=unfold<6.1,zoomIn=1+.13*(1-ease((unfold-2)/4));
   const camera=S*scale*zoomIn;
-  const radius=min(.79,W*.44/S);
+
   const cp=cos(pitch),sp=sin(pitch),ca=cos(angle),sa=sin(angle);
-  if(kid)poseChild();
-  const gs=sin(.39+pitch),gc=cos(.39+pitch);
+  if(santa)poseFigure(santaModel);
+  if(deer)poseFigure(deerModel);
   const size=max(.68,S/480)*scale*dpr;
   const flight=sin(progress*PI),steps=soft?3:quality<.75?2:1;
   let q=0;
   for(let i=0;i<N;i++){
     const j=i*stride,u=i*3,k=data[j+7],ph=data[j+8],f=ph/tau;
-    if(i%steps && (k===0||k===5||word+disk+kid>.95))continue;
+    if(i%steps && (k===0||k===5||word+figure>.95))continue;
     const tw=spark[(ph*1837+clock*(214+33*ph))&1023];
     const px=data[j],py=data[j+1],pz=data[j+2];
     const isFloor=k===5;
@@ -591,13 +675,9 @@ function project(){
       const a=px*ca-pz*sa,b=px*sa+pz*ca;
       x=a*form;y=(py*cp-b*sp)*form;z=(b*cp+py*sp)*form;
     }
-    if(kid){
-      x+=kid*posed[u];y+=kid*posed[u+1];z+=kid*posed[u+2];
-    }
-    if(disk){
-      const r=galaxy[u]*radius,a=galaxy[u+1]+clock*.125+.16*sin(clock*.4+5*r)+turn;
-      const dx=cos(a)*r,dy=sin(a)*r*gs+galaxy[u+2]*gc;
-      x+=disk*(.95*dx-.31*dy);y+=disk*(.31*dx+.95*dy);z+=disk*(.62*sin(a)*r*gc);
+    if(figure){
+      const a=santaModel.posed,b=deerModel.posed;
+      x+=santa*a[u]+deer*b[u];y+=santa*a[u+1]+deer*b[u+1];z+=santa*a[u+2]+deer*b[u+2];
     }
     if(word){x+=words[u]*word;y+=words[u+1]*word;z+=words[u+2]*word}
     const scatter=dust+start*tree+flight*.24;
@@ -615,7 +695,7 @@ function project(){
     if(k===2)alpha=ease((z+.14)*4);
     if(k===3)alpha*=.19+1.77*tw**3;
     if(isFloor)alpha=.7*clamp(1.5-1.6*abs(z));
-    let special=kid+disk+word;
+    let special=figure+word;
     let tSize=data[j+3]*(k===3?.62+tw*.48:1);
     let cr=colors[u],cg=colors[u+1],cb=colors[u+2];
     if(start>0 || dust>0){
@@ -625,26 +705,26 @@ function project(){
       if(opening)alpha*=ease(unfold/.9);
       if(start>0){cr=mix(cr,1,start);cg=mix(cg,.71,start);cb=mix(cb,.34,start)}
     }
-    if(special>0){
-      const band=galaxy[u],bright=f>.88;
-      const col=word>.1?ink[4]:band<.19||bright?ink[0]:band>.57?ink[5]:ink[3];
-      cr=mix(cr,col[0],special);cg=mix(cg,col[1],special);cb=mix(cb,col[2],special);
-      alpha=mix(alpha,(.24+tw*.58)*(word>.2?.72:1)*(.81+f*.19),special);
-      tSize=mix(tSize,(1.04+f*f*2.12)*(word>.1?.89:1),special);
-      if(k===3 && f>.4)tSize=12+tw*10;
-      if(kid){
-        const m=childMat[i],cloth=outfit[m],shade=childLight[i];
-        const visible=clamp(1-(front[cells[i]]-posed[u+2]-.018)*25);
-        const strength=(.68+.32*tw)*shade*visible;
-        cr=mix(cr,cloth[0],kid);cg=mix(cg,cloth[1],kid);cb=mix(cb,cloth[2],kid);
-        alpha=mix(alpha,strength,kid);
-        tSize=mix(tSize,(m===8?3.1:m===10?4.3:2.65+1.18*f)*(steps>1?1.25:1),kid);
-      }
+    if(word){
+      cr=mix(cr,ink[4][0],word);cg=mix(cg,ink[4][1],word);cb=mix(cb,ink[4][2],word);
+      alpha=mix(alpha,(.24+tw*.58)*.72*(.81+f*.19),word);
+      tSize=mix(tSize,k===3&&f>.4?12+tw*10:(1.04+f*f*2.12)*.89,word);
+    }
+    if(figure){
+      const a=santaModel,b=deerModel;
+      const m=a.mat[i],n=b.mat[i],p=outfit[m],v=outfit[n];
+      const strength=(.68+.32*tw)*(santa*a.lighting[i]*a.visibility[i]+deer*b.lighting[i]*b.visibility[i]);
+      cr=cr*(1-figure)+p[0]*santa+v[0]*deer;
+      cg=cg*(1-figure)+p[1]*santa+v[1]*deer;
+      cb=cb*(1-figure)+p[2]*santa+v[2]*deer;
+      alpha=alpha*(1-figure)+strength;
+      const mat=santa>deer?m:n;
+      tSize=mix(tSize,(mat===8?3.1:mat===10?3.4:2.68+1.13*f)*(steps>1?1.25:1),figure);
     }
     if(alpha<.012)continue;
     const d=tSize*size*depth*(steps>1?1.22:1);
     packed[q++]=sx/X;packed[q++]=1-(Y-sy)*2/H;
-    packed[q++]=max(1,d);packed[q++]=(special+scatter>.6&&(k!==3||kid>.5))?0:k;
+    packed[q++]=max(1,d);packed[q++]=(special+scatter>.6&&(k!==3||figure>.5))?0:k;
     packed[q++]=cr;packed[q++]=cg;packed[q++]=cb;packed[q++]=min(1,alpha*min(1,d));
   }
   draw(q/8);
@@ -652,7 +732,7 @@ function project(){
 
 function themeColors(index){
   theme=index;
-  dressChild(index);
+  selectFabric(index);
   const pal=palettes[index];ink=pal.map(rgb);
   document.documentElement.style.setProperty('--gold',pal[0]);
   themes.forEach((el,i)=>{el.setAttribute('aria-pressed',i===theme);el.setAttribute('aria-label',el.title)});
@@ -665,67 +745,69 @@ function themeColors(index){
   }
   dirty=true;
 }
-function forest(x,y,h,tint){
-  bg.fillStyle=tint;bg.beginPath();bg.moveTo(x,y-h);
-  for(const side of [1,-1]){
-    bg.moveTo(x,y-h);
-    for(let j=1;j<=19;j++){
-      const r=j/19,w=(.11+.078*rand())*r*h;
-      bg.lineTo(x+side*w,y-h*(1-r));bg.lineTo(x+side*w*.44,y-h*(1-r+.018));
-    }
-    bg.lineTo(x,y);bg.closePath();
-  }
-  bg.fill();
-}
+// 代码雨。字符先绘制在一张离屏字形表里，每列独立滚动，尾部逐渐消隐。
+const codeAtlas=document.createElement('canvas');
+const glyphs='01{}[]<>/*+=:;0110010101ABCDEF$#%&?!@0123456789XMAS❄✦';
+const streams=[];
+let rainFrame=-1,rainShade;
 function scenery(){
   const pal=palettes[theme],saveSeed=seed;
-  seed=9561;
-  bg.fillStyle=pal[1];bg.fillRect(0,0,W,H);
-  halo(bg,X,Y,S*1.68,pal[2]+'cd',.81);
-  halo(bg,X,Y-S*.41,S*.36,pal[4]+'31');
-  const horizon=ground-S*.082;
-  halo(bg,X,horizon,S*1.65,pal[3]+'51',.18);
-  bg.globalCompositeOperation='lighter';
-  // 银河中间留一条较暗的尘带。
-  for(let i=0;i<160;i++){
-    const x=rand()*W,y=Y-.28*S+(x-X)*.31+.26*S*noise();
-    bg.globalAlpha=.02+rand()*.046;
-    halo(bg,x,y,(.034+rand()*.15)*S,pick([pal[3],pal[5],pal[2]])+'cc');
+  seed=91825;streams.length=0;rainFrame=-1;
+  const size=32,ctx=codeAtlas.getContext('2d');
+  codeAtlas.width=size*glyphs.length;codeAtlas.height=size*3;
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 25px Consolas,monospace';
+  const shades=[theme===0?'#21ed8c':pal[3],pal[5],pal[0]];
+  for(let k=0;k<3;k++){
+    ctx.fillStyle=shades[k];
+    for(let i=0;i<glyphs.length;i++)ctx.fillText(glyphs[i],(i+.5)*size,(k+.5)*size);
   }
-  for(let i=0;i<min(W*H/310,8000);i++){
-    const x=rand()*W,y=rand()<.52?rand()*horizon:Y-.28*S+(x-X)*.31+.23*S*noise(),r=rand()**7;
-    if(y>horizon)continue;
-    bg.globalAlpha=.12+rand()*.65;
-    bg.fillStyle=pick([pal[5],pal[0],'#fff']);
-    bg.beginPath();bg.arc(x,y,.25+r*.95,0,tau);bg.fill();
-    if(r>.94)halo(bg,x,y,6,pal[5]+'96');
-  }
-  bg.globalAlpha=1;bg.globalCompositeOperation='source-over';
-  for(let l=0;l<3;l++){
-    const gap=horizon+l*S*.023;
-    bg.fillStyle=pal[1]+'a1';bg.beginPath();bg.moveTo(0,gap);
-    for(let x=0;x<=W+5;x+=5){
-      const h=(.03+.22*abs(x-X)/X)*S*(1-l*.32)*(.85+.32*sin(x/S*12+l*8)+.18*sin(x*.06)+rand()*.12);
-      bg.lineTo(x,gap-h);
+  // 两个景深层，不同的字幅、落速和亮度。
+  for(let layer=0;layer<2;layer++){
+    const step=clamp(W/77,12,19)*(layer?1:.7);
+    for(let x=step*.5;x<W;x+=step){
+      const count=Math.floor(10+rand()*29),speed=(layer?5:3)*(1+rand()*1.25);
+      const spacing=step*(1.04+rand()*.14),gap=7+Math.floor(rand()*30);
+      const side=clamp(abs(x-X)/(min(W*.48,S*.84)));
+      const opacity=(.24+.76*ease(side))*(layer?.5+.4*rand():.13+.20*rand());
+      streams.push({x,spacing,count,speed,gap,opacity,phase:rand()*1234,layer,step,base:Math.floor(rand()*999)});
     }
-    bg.lineTo(W,gap);bg.fill();
-    for(let i=0;i<W/1.7;i++){
-      const x=rand()*W,h=(.03+.25*pow(abs(x-X)/X,2.2))*S*(.16+rand()**3)*(.54+l*.24);
-      forest(x,gap,h,pal[1]+(l===2?'f3':'72'));
+  }
+  rainShade=bg.createLinearGradient(0,0,0,H);
+  rainShade.addColorStop(0,pal[1]+'88');rainShade.addColorStop(.16,pal[1]+'00');
+  rainShade.addColorStop(.56,pal[1]+'00');rainShade.addColorStop(.84,pal[1]+'cc');
+  rainShade.addColorStop(1,pal[1]+'88');
+  seed=saveSeed;
+  codeRain();
+}
+function codeRain(){
+  const frame=Math.floor(clock*(quality<1?16:25));
+  if(frame===rainFrame)return;
+  rainFrame=frame;
+  const pal=palettes[theme];
+  bg.fillStyle=theme===0?'#010907':pal[1];bg.fillRect(0,0,W,H);
+  halo(bg,X,Y,S*1.18,pal[2]+'80',.91);
+  halo(bg,X,ground,S*.91,pal[3]+'48',.09);
+  halo(bg,X,ground,S*.54,pal[4]+'4c',.045);
+  for(const col of streams){
+    const {x,spacing,count,speed,gap,opacity,phase,layer,step,base}=col;
+    const pos=clock*speed+phase,head=Math.floor(pos),period=count+gap;
+    const first=head%period,h=H/spacing;
+    for(let tip=first;tip<h+count;tip+=period){
+      const bottom=tip+pos-head;
+      if(layer&&bottom<h){
+        bg.globalAlpha=opacity*.55;
+        halo(bg,x,bottom*spacing,step*1.35,pal[3]+'93');
+      }
+      for(let j=max(0,Math.floor(bottom-h));j<count&&j<=bottom+1;j++){
+        const y=(bottom-j)*spacing;
+        const index=(base+(head-j)*47+Math.floor(clock*(j%5===0?5:1.4)+j*3.7)+glyphs.length*200)%glyphs.length;
+        const shade=j===0?(base%7===0?2:1):0;
+        bg.globalAlpha=opacity*(1-j/count)**1.65*(j===0?1:.86);
+        bg.drawImage(codeAtlas,index*32,shade*32,32,32,x-step*.5,y-step*.5,step,step);
+      }
     }
-    halo(bg,X,gap,S*1.8,pal[5]+(l===2?'28':'40'),.049);
   }
-  const water=bg.createLinearGradient(0,horizon,0,H);
-  water.addColorStop(0,'transparent');water.addColorStop(.24,pal[1]+'ab');water.addColorStop(1,pal[1]);
-  bg.fillStyle=water;bg.fillRect(0,horizon,W,H-horizon);
-  halo(bg,X,ground,S*1.13,pal[3]+'59',.094);
-  halo(bg,X,ground,S*.61,pal[4]+'63',.048);
-  for(let j=0;j<W*2.9;j++){
-    const x=rand()*W,y=horizon+.045*S+(H-horizon)*rand()**2;
-    bg.globalAlpha=rand()**2*.26*clamp(1-(y-ground)/(.32*S));
-    bg.fillStyle=pick([pal[4],pal[5],pal[3]]);bg.fillRect(x,y,1+rand()**4*S*.096,.3+rand()*.65);
-  }
-  bg.globalAlpha=1;seed=saveSeed;
+  bg.globalAlpha=1;bg.fillStyle=rainShade;bg.fillRect(0,0,W,H);
 }
 function resize(){
   W=main.clientWidth;H=main.clientHeight;
@@ -809,7 +891,7 @@ function target(i,x,y,w,visible){
 }
 function render(){
   const pal=palettes[theme];
-  project();fx.clearRect(0,0,W,H);
+  codeRain();project();fx.clearRect(0,0,W,H);
   fx.fillStyle=pal[5];
   for(const [u,v,d,f] of flakes){
     const x=u*W+sin(f+clock*.39)*22,y=(v*(H+32)+clock*(10+29*d))%(H+32)-16,r=.36+1.75*d;
@@ -837,7 +919,7 @@ function render(){
     target(i+1,x,y,max(w*k,37),g>.78);
     if(g>.01){fx.save();fx.globalAlpha=g;gift(x,y,w*k,c,b);fx.restore()}
   });
-  if(weights[2]>.2){fx.save();fx.globalAlpha=weights[2];halo(fx,X,Y,S*.24,'#ffe9bfaf');halo(fx,X,Y,S*.5,'#fffabe9a',.025);fx.restore()}
+
   trails();
   const greeting=$('.greeting');
   greeting.style.opacity=ease((unfold-5.54)/1.05)*clamp(1-(scale-1.06)*6);
@@ -963,7 +1045,7 @@ function stateButton(b,val,title){b.setAttribute('aria-pressed',String(val));b.t
 function finishIntro(){
   const active=body.classList.contains('starting');
   unfold=8;body.classList.remove('starting');$('#skip').hidden=true;$('#replay').hidden=false;dirty=true;
-  if(active)hint('轻点树顶星星，或拆开树下礼物',3000);
+  if(active)hint('点亮树顶星星，或拆开圣诞礼物',3000);
   wake();
 }
 function change(n,auto=false){
@@ -993,7 +1075,7 @@ targets[0].onclick=()=>{
   change(3);if(reduced)return;
   paused=false;showPaused();surprise=.001;
 };
-targets[1].onclick=()=>{change(1);hint('嗨，小朋友！圣诞快乐')};
+targets[1].onclick=()=>{change(1);hint('圣诞老人来送礼物啦')};
 targets[2].onclick=()=>{
   letter.showModal();
   if(!reduced){
@@ -1001,7 +1083,7 @@ targets[2].onclick=()=>{
     lines.forEach((p,i)=>p.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:820,delay:i*590,fill:'both'}));
   }
 };
-targets[3].onclick=()=>{if(reduced)change(3);else fireworks()};
+targets[3].onclick=()=>{change(2);hint('驯鹿带着铃声来啦')};
 letter.querySelector('button').onclick=()=>letter.close();
 letter.onclick=e=>{
   const r=letter.getBoundingClientRect();
@@ -1071,4 +1153,3 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
-
