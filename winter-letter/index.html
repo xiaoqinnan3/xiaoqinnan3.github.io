@@ -107,13 +107,27 @@ footer span{display:none}.tools{gap:8px}.pill,.tune,.round{height:36px;font-size
 @media(prefers-reduced-motion:reduce){#verse span{animation:none}}
 .intro .tools{opacity:.92}
 .tune #music.needs{color:#ffe7ae;background:#efb5461a}
+body.waiting main>:not(canvas){display:none}
+#cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse 50% 62% at center,#03122e63,transparent),linear-gradient(#03092212,#03122b26 59%,#010b22a3);text-shadow:0 2px 8px #030b20}
+#cover .parcel{width:min(68vw,44vh,350px);height:auto;filter:drop-shadow(0 6px 12px #0005)}
+#cover h1{font-size:min(13.3vw,10.8vh,110px);line-height:1.3}
+#dedication{font-size:clamp(15px,2.2vh,21px);letter-spacing:.27em;padding-left:.27em;margin:1vh auto 5.6vh;color:#fff2da;max-width:94vw;text-align:center;overflow-wrap:anywhere}
+#dedication::before,#dedication::after{content:"✦";font:11px serif;margin:0 1.2em;color:#ffd792}
+#unwrap{background:linear-gradient(115deg,#edbf76,#fff3ca 56%,#f5ca82);border-radius:35px;min-height:clamp(48px,7vh,62px);padding:0 clamp(23px,8vw,48px);letter-spacing:.17em;color:#452511;border:1px solid #fff2bf;box-shadow:0 0 0 4px #31192433,0 0 0 5px #ffda8b70,0 0 34px #ffbe5344,0 5px 20px #02041377;font-size:clamp(16px,2.2vh,20px);font-weight:bold}
+#unwrap svg{width:1em;height:1em}
+#unwrap:hover{box-shadow:0 0 0 5px #ffd6974a,0 0 37px #ffb3408c}
+#unwrap:disabled{cursor:wait}
+#cover small{font-size:13px;letter-spacing:.15em;margin-top:3.7vh;color:#ece8db}
+@media(max-height:480px){#cover .parcel{width:35vh}#cover small{margin-top:4vh;font-size:11px}#dedication{font-size:13px}}
+@media(max-height:290px){#cover .parcel{display:none}}
+
 </style></head>
-<body class="intro">
+<body class="intro waiting">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="flakeArm" d="M12 12V1m-3 3 3 3 3-3"/>
 <g id="flake"><use href="#flakeArm"/><use href="#flakeArm" transform="rotate(60 12 12)"/><use href="#flakeArm" transform="rotate(120 12 12)"/><use href="#flakeArm" transform="rotate(180 12 12)"/><use href="#flakeArm" transform="rotate(240 12 12)"/><use href="#flakeArm" transform="rotate(300 12 12)"/></g>
 </defs></svg>
-<main>
+<main inert>
 <canvas id="sky"></canvas><canvas id="points"></canvas><canvas id="fx" aria-label="拖动旋转圣诞树，点击装饰球查看祝福，点击树顶的星星许愿"></canvas>
 <header>
 <div class="tools" id="leftTools"><button class="pill" id="edit"><svg viewBox="0 0 24 24"><path d="m3 21 4-1L21 6q1-1-1-3t-3-1L3 16zm11-16 5 5M12 21h9"/></svg>写祝福</button>
@@ -136,10 +150,49 @@ footer span{display:none}.tools{gap:8px}.pill,.tune,.round{height:36px;font-size
 <div id="sceneName"></div>
 <div id="tip" role="status"></div>
 <button id="skip">跳过开场 <svg viewBox="0 0 24 24"><path d="m5 6 6 6-6 6M13 6l6 6-6 6"/></svg></button></main>
+<section id="cover" aria-labelledby="dedication">
+<svg aria-hidden="true" class="parcel" viewBox="0 0 320 235">
+<defs>
+ <linearGradient id="satin" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#9a561f"/><stop offset=".16" stop-color="#ffda89"/><stop offset=".39" stop-color="#fff4c6"/><stop offset=".72" stop-color="#e7a84e"/><stop offset="1" stop-color="#ffc982"/></linearGradient>
+ <linearGradient id="wrap" x2="1" y2="1"><stop stop-color="#560e26"/><stop offset=".33" stop-color="#d54143"/><stop offset=".73" stop-color="#a92337"/><stop offset="1" stop-color="#62132d"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#ffc770" stop-opacity=".43"/><stop offset="1" stop-color="#ffc267" stop-opacity="0"/></radialGradient>
+ <path id="glint" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="#ffefbd" stroke="none"/>
+ <g id="bow" stroke="#ffe7ac" stroke-width=".8"><path d="M162 78C142 46 115 21 105 48C94 73 131 72 162 78" fill="#993d15"/>
+ <path d="M161 77C140 61 105 72 105 49C102 62 96 67 108 73Q125 80 161 77" fill="url(#satin)"/>
+ <path d="M163 77C145 37 125 24 114 33L105 46C122 34 144 62 156 78Z" fill="url(#satin)"/></g>
+</defs>
+<ellipse fill="url(#aura)" stroke="none" cx="160" cy="116" rx="153" ry="115"/>
+<g stroke="#ffdc97" stroke-width=".75">
+<ellipse cx="160" cy="131" rx="138" ry="49" transform="rotate(-19 160 131)" opacity=".56"/>
+<g transform="rotate(-7 160 128)">
+ <path d="M94 100H226V189H94Z" fill="url(#wrap)"/>
+ <path d="M100 105H220V183H100Z" opacity=".67"/>
+ <path d="M94 103H226V128L94 115Z" fill="#330b1f" stroke="none" opacity=".56"/>
+ <path d="M146 107H174V189H146Z" fill="url(#satin)"/>
+ <path d="M150 119V188M170 119V188" stroke="#aa5c23"/>
+ <path d="M88 78H232V112H88Z" fill="url(#wrap)"/>
+ <path d="M88 83H232M88 107H232"/>
+ <path d="M142 78H178V112H142Z" fill="url(#satin)"/>
+ <use href="#bow"/><use href="#bow" transform="translate(320 0) scale(-1 1)"/>
+ <rect x="149" y="63" width="22" height="16" rx="5" fill="url(#satin)"/>
+ <use href="#flake" transform="translate(107 134) scale(1.32)"/><use href="#flake" transform="translate(182 134) scale(1.32)"/>
+ <path d="M122 121v8m-4-4h8m72-4v8m-4-4h8M122 170v8m-4-4h8m72-4v8m-4-4h8"/>
+ <use href="#glint" x="89" y="78"/><use href="#glint" x="224" y="185"/>
+</g>
+<path d="M29 172C58 232 309 116 291 87"/>
+<circle cx="69" cy="187" r="2.2" fill="#fff5bc"/><circle cx="246" cy="137" r="2" fill="#fff5bc"/>
+<use href="#glint" x="61" y="112"/><use href="#glint" x="233" y="47"/><use href="#glint" transform="translate(260 155) scale(.6)"/><use href="#glint" transform="translate(136 19) scale(.5)"/>
+</g></svg>
+<h1 lang="en">Merry Christmas</h1>
+<p id="dedication"></p>
+<button id="unwrap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span>开启圣诞礼物</span></button>
+<small>♫　矢野立美 · 邂逅</small>
+</section>
+
 <dialog id="magicMenu"><h3>冬夜剧场</h3>
 <div class="choices"><button data-show="rings">星环之约</button><button data-show="ice">冰晶绽放</button><button data-show="salvo">湖畔烟火</button><button data-show="heart">星光爱心</button></div>
 <button class="main" id="second">从后半场开始看</button><button id="autoMode" class="link">关闭自动演出</button></dialog>
-<dialog id="read"><h3>致特别的你</h3><p id="note"></p><button class="main" id="light">许个愿，看流星雨</button><button class="link" id="reply">我也写一封</button></dialog>
+<dialog id="read"><h3>致我的好朋友</h3><p id="note"></p><button class="main" id="light">许个愿，看流星雨</button><button class="link" id="reply">我也写一封</button></dialog>
 <dialog id="write"><h3>写一封冬夜来信</h3><input id="to" maxlength="14" placeholder="写给谁" aria-label="收信人"><textarea id="body" rows="5" maxlength="240" aria-label="祝福语" placeholder="想对你说的话…"></textarea><input id="from" maxlength="14" placeholder="你的署名（选填）" aria-label="署名"><small>文字会保存在链接里，收到链接的人都能读到。请勿填写隐私信息。</small><button class="main" id="send">生成并复制链接</button><input id="url" readonly hidden aria-label="祝福链接"><small id="result" role="status"></small><button class="link" id="preview">预览来信</button></dialog>
 <dialog id="songs"><h3>冬夜配乐</h3><p id="track" style="text-align:center">矢野立美 · 邂逅</p><button class="main" id="local">选择本地音乐</button><input type="file" accept="audio/*" hidden id="file"><small>仅在本机播放，分享链接使用默认音乐。</small><button class="link" id="reset">恢复默认配乐</button></dialog>
 <audio id="player" preload="auto" loop src="encounter.mp3"></audio>
@@ -149,7 +202,7 @@ const $=id=>document.getElementById(id), sky=$('sky'), fg=$('fx'), canvas=$('poi
 const TAU=Math.PI*2,{sin,cos,pow,abs,sqrt,exp,min,max,floor}=Math, clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
 let seed=123;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
 const normal=()=>rand()+rand()+rand()-1.5,pick=a=>a[floor(rand()*a.length)],reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let w,h,d,s,cx,cy,base,mobile,snow=[],time=0,turn=.18,age=10,boost=0,spin=0,fall=[],drag=null;
+let w,h,d,s,cx,cy,base,mobile,snow=[],time=0,turn=.18,age=0,boost=0,spin=0,fall=[],drag=null;
 function glow(ctx,x,y,r,color,a=1,v=1){
  ctx.save();ctx.translate(x,y);ctx.scale(1,v);ctx.globalAlpha*=a;
  const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,color);g.addColorStop(.32,color+'80');g.addColorStop(1,color+'00');
@@ -807,7 +860,7 @@ function tree(){
   gl.uniform4f(loc('touch'),touchLight.x,touchLight.y,life,1-span(.19,1.59,life));
   gl.uniform3fv(loc('flashColor'),touchLight.color);
   gl.uniform4f(loc('view'),2*cx/w-1,2*base/h-1,2*s/w,2*s/h);
-  gl.uniform4f(loc('state'),time,turn,min(age,42),boost);
+  gl.uniform4f(loc('state'),time,turn,min(age,42),boost+.31*beat);
   gl.uniform1f(loc('dpi'),d*pow(s/574,.75));gl.drawArrays(gl.POINTS,0,count);if(bloom)bloom.composite();return
  }
  const b=canvas.getContext('2d');b.setTransform(d,0,0,d,0,0);b.clearRect(0,0,w,h);b.globalCompositeOperation='lighter';
@@ -838,12 +891,12 @@ function needle(u){
 
 const colors=['#ff4057','#16d6b0','#ffce70','#5ca7ff','#ff77ae','#c58aff','#c1f7ff'];
 const wishes=[
- ['平安夜','愿你每次晚归，\n都有一盏灯为你亮着。'],
- ['小团圆','愿惦记的人都能围坐桌旁，\n热汤还冒着气，故事还没讲完。'],
- ['好梦成真','愿你在冬天许下的心愿，\n来年春天就有了回音。'],
- ['初雪来信','愿今年的第一场雪，\n落在你和喜欢的人肩头。'],
- ['心有所爱','愿你想念的人，\n此刻也恰好想起了你。'],
- ['自在时光','愿你有奔赴远方的勇气，\n也有坐下来等一朵花开的闲心。']
+ ['一路平安','愿你出门总赶上绿灯，\n回家总有热饭吃。'],
+ ['老友小聚','愿咱们说的那句“改天聚”，\n很快就能定下日子。'],
+ ['好消息','愿你惦记了很久的事，\n新的一年有个好结果。'],
+ ['初雪来信','今年谁先看到雪，\n记得拍张照片发给对方！'],
+ ['笑口常开','愿你每天都有新的笑料，\n好笑的记得分我一半。'],
+ ['自在时光','愿你有空去远方看看，\n也有闲心在家晒晒太阳。']
 ];
 let found=new Set(),targets=[],selected=-1,burst=[],replaying=false;
 function ball(x,y,r,id,special,lit){
@@ -902,14 +955,14 @@ function decorations(){
   let R=rad(y),[x,Y]=project(cos(theta)*R,y,sin(theta)*R);
   let p=span(23.8+i*.21,24.6+i*.21),lit=found.has(i),r=max(9.6,s*.021)*(selected===i?1.36:lit?1.12:1)*p;
   if(p>.04){let flight=flights.find(f=>f.i===i);
-   c.globalAlpha=visible*(1-span(0,.53,heart))*(flight?span(.88,1.21,time-flight.at):1);ball(x,Y,r,i,true,lit);targets.push({x,y:Y,r:max(22,r*1.55),i});c.globalAlpha=1}
+   c.globalAlpha=visible*(1-span(0,.53,heart))*(flight?span(.76,flightTime,time-flight.at):1);ball(x,Y,r,i,true,lit);targets.push({x,y:Y,r:max(22,r*1.55),i});c.globalAlpha=1}
  }
 }
 function star(){
  let k=(1-span(.02,.44,planetMix))*span(22.25,23.32)*(1-span(.04,.62,heart));
  if(k<=0)return;
- let r=s*.091*k;c.save();c.translate(cx,cy);c.scale(r,r);c.globalCompositeOperation='lighter';
- glow(c,0,0,1.8,'#ffab38',.24);glow(c,0,0,.95,'#ffa62d',.25);
+ let r=s*.091*k*(1+.075*beat);c.save();c.translate(cx,cy);c.scale(r,r);c.globalCompositeOperation='lighter';
+ glow(c,0,0,1.8+.47*beat,'#ffab38',.24+.19*beat);glow(c,0,0,.95,'#ffa62d',.25);
  for(let i=0;i<10;i++){
   let a=i*TAU/10-Math.PI/2,b=a+TAU/10,r=i%2?.422:1,R=i%2?1:.422;
   c.beginPath();c.moveTo(0,0);c.lineTo(r*cos(a),r*sin(a));c.lineTo(R*cos(b),R*sin(b));c.closePath();
@@ -1058,7 +1111,23 @@ function valentine(){
 // One complete performance, followed by free exploration.
 let planetMix=0,planetTime=0,planetScale=1,planetAt=-100,iceAt=-100,shows=[],flights=[],sceneIndex=0,manualUntil=-1,fireEnd=-1;
 let autoMode=true,readAt=-1,manualChoice=-10,trackReady=false;
-const events=[[39.7,'salvo'],[46.15,'rings'],[54.05,'ice'],[61.05,0],[68.1,1],[75.5,2],[82.86,3],[90.18,4],[97.50,5],[104.07,'last']];
+// Times in seconds in the supplied recording. Account for ascent and flight before each accent.
+const ascent=.72, flightTime=1;
+const salvos=[41.24,42.61,43.55,44.72,45.94];
+const finaleHits=[97.24,98.24,99.24,99.74,100.24,100.49,100.74,100.99,101.24,101.86,102.11,102.27,102.48];
+const events=[[salvos[0]-ascent,'salvo'],[46.39,'rings'],[54.49,'ice'],
+ ...[60.24,67.24,74.24,81.24,88.24,95.24].map((t,i)=>[t-flightTime,i]),[finaleHits[0]-ascent,'last']];
+const accents=[1.41,4.29,4.72,6.80,7.64,9.70,11.36,12.60,13.06,14.73,15.99,18.06,19.30,22.24,23.07,23.89,24.73,25.61,26.49,28.09,29.34,31.37,32.60,34.72,36.40,38.04,39.28,39.74,...salvos,46.39,48.07,48.94,49.73,50.52,51.40,52.24,53.07,53.90,
+ ...Array.from({length:85},(_,i)=>54.74+i*.5),...finaleHits];
+let beat=0;
+function pulseAt(t){
+ if(reduced||url||player.paused||!trackReady)return 0;
+ let i=accents.length-1;
+ while(i>=0&&accents[i]>t+.045)i--;
+ if(i<0)return 0;
+ let dt=t-accents[i];
+ return dt<0?span(-.045,0,dt):exp(-dt*8.2)
+}
 function resetShow(){
  planetMix=0;planetAt=iceAt=-100;shows=[];flights=[];sceneIndex=0;manualUntil=-1;fireEnd=-1;manualChoice=-10;readAt=-1;
  $('sceneName').textContent='';
@@ -1072,24 +1141,23 @@ function setScene(name){
 function releaseRings(){
  if(planetMix>0)planetAt=min(planetAt,time-5.59)
 }
-function effect(key,manual=false){
+function effect(key,manual=false,onset=time){
  if(replaying)return;
  if(manual){manualUntil=time+8;heartAt=-99;iceAt=-99;releaseRings()}
  if(key==='rings'){
   if((!manual&&heart>.03)||reduced)return;
-  planetAt=time;iceAt=-99;
+  planetAt=onset;iceAt=-99;
   if(manual)setScene('星环之约')
  }else if(key==='ice'){
   if(reduced)return;
-  iceAt=time;releaseRings();
+  iceAt=onset;releaseRings();
   if(manual)setScene('初雪绽放')
  }else if(key==='salvo'||key==='last'){
-  celebrate(key==='last');
+  celebrate(key==='last',manual?null:(key==='last'?finaleHits:salvos),onset);
  }else if(key==='heart'){planetAt=-99;heartAt=-99;heart=0;wish()}
 }
 function director(){
- let at=age;
- if(trackReady&&!url&&!player.paused&&player.currentTime>0&&age>finish&&player.currentTime>=finish-1)at=player.currentTime;
+ const at=age;
  if(!replaying&&autoMode&&!reduced&&!document.querySelector('dialog[open]')){
   while(sceneIndex<events.length&&events[sceneIndex][0]<=at){
    let [stamp,action]=events[sceneIndex++];
@@ -1097,9 +1165,9 @@ function director(){
    if(typeof action==='number'){
     if(time-manualChoice>5.6&&found.size<6){
      let i=found.has(action)?wishes.findIndex((_,j)=>!found.has(j)):action;
-     if(i>=0)choose(i,true)
+     if(i>=0)choose(i,true,time-(at-stamp))
     }
-   }else effect(action)
+   }else effect(action,false,time-(at-stamp))
   }
  }
  planetTime=time-planetAt;planetScale=min(1.085,w*.882/(s*1.118));
@@ -1154,17 +1222,17 @@ function frozen(){
  }
  c.restore()
 }
-function celebrate(final){
+function celebrate(final,hits=null,onset=time){
  if(time-fireEnd<.4&&!final)return;
- let count=final?12:5;
+ let count=hits?hits.length:(final?12:5);
  if(reduced)count=1;
  for(let i=0;i<count;i++){
   let x=mobile?[.19,.82,.42,.67,.14,.91][i%6]:[.14,.89,.48,.8,.3,.59][i%6];
   let y=mobile?.34+.24*rand():.108+.223*rand();
   if(i===0||i===1)y=mobile?.38:.21;
-  shows.push({at:time+i*(final?.398:.81),x,y,r:.124+rand()*.097,tone:colors[[0,3,2,5,4,1][i%6]],seed:floor(rand()*1350),speed:1.72+.58*rand()})
+  shows.push({at:onset+(hits?hits[i]-hits[0]:i*(final?.398:.81)),x,y,r:.124+rand()*.097,tone:colors[[0,3,2,5,4,1][i%6]],seed:floor(rand()*1350),speed:1.72+.58*rand()})
  }
- fireEnd=time+count*(final?.398:.81);
+ fireEnd=shows[shows.length-1].at+ascent;
 }
 function fireworkScene(){
  if(!shows.length)return;
@@ -1173,8 +1241,8 @@ function fireworkScene(){
  for(let a of shows){
   let t=time-a.at;if(t<0||t>a.speed+.73)continue;
   let X=w*a.x,Y=h*a.y,R=L*a.r;
-  if(t<.72){
-   let f=t/.72;
+  if(t<ascent){
+   let f=t/ascent;
    let y=Y+(h*.814-Y)*(1-f)**1.63;
    let g=c.createLinearGradient(X,y,X,y+R*.88);
    g.addColorStop(0,'#fff4b1');g.addColorStop(1,a.tone+'00');
@@ -1199,16 +1267,18 @@ function fireworkScene(){
  }
  c.restore();shows=shows.filter(a=>time<a.at+a.speed+.74)
 }
-function sendBauble(i,target){
+function sendBauble(i,target,onset){
  const q=$('row').children[i].getBoundingClientRect();
  if(reduced||!target||!q.width)return;
- flights.push({i,at:time,x:(q.left+q.width/2)/w,y:(q.top+q.height/2)/h});
+ flights.push({i,at:onset,x:(q.left+q.width/2)/w,y:(q.top+q.height/2)/h});
 }
 function baubles(){
  c.save();
  for(let b of flights){
   let o=targets.find(v=>v.i===b.i);if(!o)continue;
-  let t=(time-b.at)/1.21;if(t<0||t>=1)continue;
+  let t=(time-b.at)/flightTime;
+  if(t>=1){sparks(o.x,o.y,colors[b.i],58);rippleAt(o.x,o.y,b.i);boost=.22;continue}
+  if(t<0)continue;
   let path=u=>[lerp(b.x*w,o.x,u)+sin(u*Math.PI)*(b.i%2?.21:-.19)*s,lerp(b.y*h,o.y,u)-sin(u*Math.PI)*s*.29];
   let [x,y]=path(ease(t));
   c.globalCompositeOperation='lighter';
@@ -1221,7 +1291,7 @@ function baubles(){
   c.globalAlpha=1;glow(c,x,y,37,colors[b.i],.65);c.globalCompositeOperation='source-over';
   ball(x,y,9+sin(t*Math.PI)*min(18,s*.031),b.i,true,true);
  }
- flights=flights.filter(b=>time-b.at<1.21);
+ flights=flights.filter(b=>time-b.at<flightTime);
  c.restore()
 }
 function planetFallback(ctx){
@@ -1331,34 +1401,40 @@ function frame(now){
  requestAnimationFrame(frame);
  if(document.hidden||now-last<(reduced?95:14))return;
  let dt=last?min(.3,(now-last)*.001):0;last=now;
+ // Keep a monotonic effects clock, including across audio loops. Manual mute keeps the film moving.
+ if(!reduced&&!url&&trackReady&&!player.paused&&!player.error){
+  const playhead=player.currentTime;
+  if(age<109||playhead>=age)dt=max(0,playhead-age)
+ }
  time+=reduced?dt*.26:dt;age+=dt;boost=max(0,boost-dt*.76);
+ beat=pulseAt(player.currentTime);
  if(replaying)turn=(min(age,finish)-10.55)*.118;
  else if(!drag){turn+=dt*(spin+(reduced?0:.136));spin*=exp(-dt*3.34)}
  if(time>next&&!reduced&&!replaying){meteors(1);next=time+6+rand()*7}
  stage()
 }
 document.addEventListener('visibilitychange',()=>{last=0});
-function startFilm(){
+function startFilm(initial=false){
  resetShow();
  age=reduced?finish:0;replaying=!reduced;heartAt=showerAt=-99;lastWave=-1;next=time+33;last=0;drag=null;spin=0;turn=(age-10.55)*.118;
  document.body.classList.toggle('intro',replaying);
  $('skip').hidden=!replaying;
- if(!player.paused)player.currentTime=0;
+ if(!initial&&player.readyState>0&&player.currentTime>.01)player.currentTime=0;
 }
 function skipFilm(){
  if(!replaying)return;
- if(!url&&!player.paused&&player.readyState>0)player.currentTime=finish;age=finish;turn=(finish-10.55)*.118;stage()
+ if(!url&&player.readyState>0)player.currentTime=finish;age=finish;turn=(finish-10.55)*.118;stage()
 }
 $('skip').onclick=skipFilm;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))skipFilm()});
 
-const defaultNote='我把想说的话，藏在了这棵树的灯光里。\n\n如果今天过得有点累，就在这里多待一会儿吧。雪会慢慢落，星星也会陪着你。\n\n圣诞快乐。很开心，今年也有你。';
+const defaultNote='今年碰上好笑的事，我常常一边笑，一边想，得赶紧讲给你听。\n\n谢谢你陪我瞎聊，听我吐槽。新的一年，祝你手头的事顺顺利利，周末能睡到自然醒，想去的地方都能去成。\n\n圣诞快乐，老朋友！下次见面，咱们好好吃顿饭。';
 const address='https://xiaoqinnan3.github.io/winter-letter/';
-let note={to:'特别的你',body:defaultNote,from:''},welcome='愿每一场落雪，都带来好消息。';
+let note={to:'我的好朋友',body:defaultNote,from:''},welcome='愿每一场落雪，都带来好消息。';
 try{
  const data=new URLSearchParams(location.hash.slice(1)),take=(k,n)=>(data.get(k)||'').trim().slice(0,n);
  if(take('msg',240)){
-  note={to:take('to',14)||'特别的你',from:take('by',14),body:take('msg',240)};
+  note={to:take('to',14)||'我的好朋友',from:take('by',14),body:take('msg',240)};
   welcome=note.to.length<=10?note.to+'，这棵树是送给你的。':'有一封信，在树下等你。'
  }
 }catch{}
@@ -1380,14 +1456,14 @@ function greet(i=-1){
   })
  }
 }
-function choose(i,automatic=false){
+function choose(i,automatic=false,onset=time){
  if(!automatic){manualChoice=time;releaseRings();if(heart>.01)heartAt=min(heartAt,time-5.04)}
  const target=targets.find(t=>t.i===i);
- if(target){sendBauble(i,target);sparks(target.x,target.y,colors[i],58);rippleAt(target.x,target.y,i)}
+ if(target)sendBauble(i,target,onset);
  const first=!found.has(i);found.add(i);greet(i);boost=.115;
  const el=$('row').children[i];el.classList.add('lit');el.setAttribute('aria-pressed','true');
  $('hint').textContent=found.size===6?'六颗彩球已点亮 · 点击树顶许愿':'已点亮 '+found.size+' / 6 · 继续收集祝福';
- if(first&&found.size===6){shower();celebrate(true);if(!automatic)manualUntil=time+9}
+ if(first&&found.size===6){shower();if(!automatic){celebrate(true);manualUntil=time+9}}
 }
 wishes.forEach(([label],i)=>{
  const btn=document.createElement('button');btn.setAttribute('aria-label',label);btn.setAttribute('aria-pressed','false');btn.title=label;btn.style.setProperty('--c',colors[i]);
@@ -1443,7 +1519,7 @@ $('edit').onclick=$('reply').onclick=()=>{$('read').close();$('write').showModal
 $('body').placeholder='愿你每一次抬头，都刚好看见星星。';
 function draft(){
  let msg=$('body').value.trim();
- return {to:$('to').value.trim()||'特别的你',from:$('from').value.trim(),body:msg||defaultNote}
+ return {to:$('to').value.trim()||'我的好朋友',from:$('from').value.trim(),body:msg||defaultNote}
 }
 $('preview').onclick=()=>openLetter(draft());
 $('write').oninput=e=>{if(e.target!==$('url')){$('result').textContent='';$('url').hidden=true}};
@@ -1458,14 +1534,17 @@ function playerUI(){
  const on=!player.paused;$('music').classList.toggle('on',on);$('music').setAttribute('aria-label',on?'暂停音乐':'播放音乐');$('music').querySelector('span').textContent=on?'暂停':url?'音乐':'播放邂逅';$('music').classList.toggle('needs',!on)
 }
 player.onplay=player.onpause=playerUI;
-player.onplaying=()=>{trackReady=true;playerUI()};
-async function play(){try{await player.play()}catch{tip('播放失败，请选择其他音频');playerUI()}}
+function alignSound(){
+ if(!url&&!reduced&&Number.isFinite(player.duration)&&age<player.duration&&Math.abs(age-player.currentTime)>.18)player.currentTime=age
+}
+player.onplaying=()=>{if(!trackReady)alignSound();trackReady=true;playerUI()};
+async function play(){try{alignSound();await player.play()}catch{tip('播放失败，请选择其他音频');playerUI()}}
 $('music').onclick=()=>player.paused?play():player.pause();
 $('choose').onclick=()=>$('songs').showModal();$('local').onclick=()=>$('file').click();
 let url;
 function setSong(file){
  if(url)URL.revokeObjectURL(url);
- url=file?URL.createObjectURL(file):'';player.src=url||'encounter.mp3';$('track').textContent=file?file.name:'矢野立美 · 邂逅';$('songs').close();play()
+ trackReady=false;url=file?URL.createObjectURL(file):'';player.src=url||'encounter.mp3';$('track').textContent=file?file.name:'矢野立美 · 邂逅';$('songs').close();play()
 }
 $('file').onchange=e=>{if(e.target.files.length)setSong(e.target.files[0]);e.target.value=''};
 $('reset').onclick=()=>setSong();
@@ -1497,10 +1576,27 @@ document.addEventListener('visibilitychange',()=>{
  else if(resumeOnVisible){resumeOnVisible=false;player.play().catch(playerUI)}
 });
 
+$('dedication').textContent='致'+note.to;
 resize();
-startFilm();
-player.play().catch(()=>playerUI());
-requestAnimationFrame(frame);
+const openGift=$('unwrap');
+openGift.onclick=async()=>{
+ if(openGift.disabled)return;
+ openGift.disabled=true;
+ const message=setTimeout(()=>openGift.querySelector('span').textContent='正在准备音乐…',380);
+ let timeout;
+ try{
+  await Promise.race([player.play(),new Promise((_,reject)=>{timeout=setTimeout(reject,8000)})]);
+ }catch{
+  player.pause();playerUI();tip('暂时没有声音，可点右上角播放音乐')
+ }finally{
+  clearTimeout(message);clearTimeout(timeout);
+  document.querySelector('main').removeAttribute('inert');
+  document.body.classList.remove('waiting');
+  $('cover').remove();
+  startFilm(true);
+  requestAnimationFrame(frame)
+ }
+};
 
 </script>
 <!-- Great Vibes (title subset)
